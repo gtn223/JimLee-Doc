@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pencils, Inks, Color · Pitch Deck</title>
@@ -8,7 +9,7 @@
 <meta property="og:description" content="Pitch deck for a 10-minute animated short about comic artist Jim Lee.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&amp;family=Roboto+Condensed:wght@700&amp;display=swap">
 <style>
 /* Material-style light theme. Every text color meets WCAG 2.2 AA; body text is 18.7:1 on white.
@@ -483,6 +484,56 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
   .lg-table{min-width:0;font-size:.8rem}
   .deliv,.row-card,.lg-table tr{break-inside:avoid;page-break-inside:avoid}
 }
+
+/* ---------- Videos, GIFs and legal thumbnails ---------- */
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.print-poster{display:none}
+.frame .vid-err{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 12px;background:rgba(17,18,20,.92);color:#fff;font-size:.82rem;line-height:1.35;text-align:center;z-index:2}
+.frame.is-video .slot-tools{top:8px}
+.ph-kind{display:block;margin:0 auto 6px;width:28px;height:28px;color:#fff;opacity:.9}
+.zoom canvas.gif-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.gif-btn{position:absolute;left:8px;bottom:8px;z-index:2;min-height:32px;padding:0 12px;font-size:.78rem;background:#fff;color:var(--text);border-color:var(--ink);box-shadow:var(--shadow-2)}
+.gif-btn:hover{background:#EEF2F8}
+.gif-btn .ic{width:16px;height:16px}
+
+/* Video details */
+.vid-opts{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--outline-variant);padding-top:12px;margin-top:4px}
+.vid-opts h3{margin:0}
+.check-row{display:flex;align-items:flex-start;gap:10px;font:400 .95rem/1.4 var(--font-body)!important;color:var(--text);cursor:pointer}
+.check-row input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--primary)}
+.cap-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cap-name{margin:0;color:var(--text)!important;font-size:.9rem}
+
+/* Convert and save dialogs */
+.conv-bar{width:100%;height:10px;accent-color:var(--primary)}
+.conv-stage{color:var(--text)!important;font-weight:500}
+.opt-set{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--outline-variant);border-radius:16px;cursor:pointer;margin:0!important;font:400 .95rem/1.4 var(--font-body)!important}
+.opt:has(input:checked){border-color:var(--primary);background:var(--surface-1);box-shadow:inset 0 0 0 1px var(--primary)}
+.opt:has(input:disabled){cursor:not-allowed;opacity:.62}
+.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--primary)}
+.opt strong{display:block}
+.opt-sub{display:block;color:var(--text-2);font-size:.86rem;margin-top:2px}
+.save-list{margin:0;padding-left:1.2em;color:var(--text-2);font-size:.9rem}
+
+/* Legal review: thumbnail picture tools */
+.thumb-field{border:1px dashed var(--outline-variant);border-radius:12px;padding:10px 12px}
+.flabel{font:500 .82rem/1.3 var(--font-body);color:var(--text)}
+.thumb-btns{display:flex;flex-wrap:wrap;gap:8px}
+.asset-thumb.drop{outline:3px dashed var(--primary);outline-offset:3px}
+.thumb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
+.thumb-opt{width:100%;display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid var(--outline-variant);border-radius:12px;background:var(--surface);color:var(--text);font:400 .78rem/1.3 var(--font-body);text-align:left;cursor:pointer}
+.thumb-opt:hover{background:var(--surface-1);border-color:var(--outline)}
+.thumb-opt[aria-current="true"]{border-color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.thumb-opt img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;border:2px solid var(--ink);display:block}
+.thumb-opt .cur{display:inline-block;margin-top:2px;font-weight:500;color:var(--primary)}
+#thumbDialog{width:min(860px,calc(100vw - 32px))}
+
+@media (forced-colors:active){.gif-btn{border-color:ButtonText}}
+@media print{
+  .frame video,.gif-btn,.vid-err{display:none!important}
+  .print-poster{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+}
 </style>
 </head>
 <body>
@@ -494,52 +545,53 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
   <h1 class="deck-title" id="deckTitle">Pitch deck</h1>
   <p class="counter" id="counter">Slide 1 of 1</p>
   <div class="tools">
-    <button type="button" class="btn btn-text" id="btnPages" aria-label="All pages"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z"></path></svg><span class="lbl">All pages</span></button>
-    <button type="button" class="btn btn-text" id="btnHelp" aria-label="Help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"></path></svg><span class="lbl">Help</span></button>
-    <button type="button" class="btn btn-text" id="btnSize" aria-label="Text size: 100%"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"></path></svg><span class="lbl">Text size: 100%</span></button>
-    <button type="button" class="btn btn-text" id="btnShare" aria-label="Share link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"></path></svg><span class="lbl">Share link</span></button>
-    <button type="button" class="btn btn-text" id="btnFull" aria-label="Full screen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path></svg><span class="lbl">Full screen</span></button>
-    <button type="button" class="btn btn-filled" id="btnEdit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"></path></svg><span class="lbl">Edit deck</span></button>
+    <button type="button" class="btn btn-text" id="btnPages" aria-label="All pages"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z"/></svg><span class="lbl">All pages</span></button>
+    <button type="button" class="btn btn-text" id="btnHelp" aria-label="Help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z"/></svg><span class="lbl">Help</span></button>
+    <button type="button" class="btn btn-text" id="btnSize" aria-label="Text size: 100%"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/></svg><span class="lbl">Text size: 100%</span></button>
+    <button type="button" class="btn btn-text" id="btnShare" aria-label="Share link"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg><span class="lbl">Share link</span></button>
+    <button type="button" class="btn btn-text" id="btnFull" aria-label="Full screen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg><span class="lbl">Full screen</span></button>
+    <button type="button" class="btn btn-filled" id="btnEdit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg><span class="lbl">Edit deck</span></button>
   </div>
 </div>
 
-<div class="editbar" id="editbar" hidden="">
+<div class="editbar" id="editbar" hidden>
   <p class="edit-status"><strong>Edit mode.</strong> <span id="saveStatus">Changes save in this browser only.</span></p>
   <div class="edit-actions">
-    <button type="button" class="btn btn-filled" id="btnExport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"></path></svg><span class="lbl">Download deck file</span></button>
-    <button type="button" class="btn btn-tonal" id="btnAddSlide" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"></path></svg><span class="lbl">Add slide</span></button>
-    <button type="button" class="btn btn-tonal" id="btnAddBox" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"></path></svg><span class="lbl">Add image box</span></button>
-    <button type="button" class="btn" id="btnFlip" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"></path></svg><span class="lbl">Move text to the right</span></button>
-    <button type="button" class="btn" id="btnMoveBack" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg><span class="lbl">Move slide earlier</span></button>
-    <button type="button" class="btn" id="btnMoveFwd" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"></path></svg><span class="lbl">Move slide later</span></button>
-    <button type="button" class="btn btn-danger" id="btnDelete" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"></path></svg><span class="lbl">Delete slide</span></button>
-    <button type="button" class="btn btn-tonal" id="btnAddAsset" data-scope="legal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><span class="lbl">Add asset</span></button>
-    <button type="button" class="btn btn-tonal" id="btnAddQ" data-scope="legal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path></svg><span class="lbl">Add question</span></button>
-    <button type="button" class="btn btn-text" id="btnDiscard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"></path></svg><span class="lbl">Discard my edits</span></button>
+    <button type="button" class="btn btn-filled" id="btnExport"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><span class="lbl">Download deck file</span></button>
+    <button type="button" class="btn btn-tonal" id="btnAddSlide" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z"/></svg><span class="lbl">Add slide</span></button>
+    <button type="button" class="btn btn-tonal" id="btnAddBox" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg><span class="lbl">Add image box</span></button>
+    <button type="button" class="btn btn-tonal" id="btnAddVideo" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg><span class="lbl">Add video</span></button>
+    <button type="button" class="btn" id="btnFlip" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg><span class="lbl">Move text to the right</span></button>
+    <button type="button" class="btn" id="btnMoveBack" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg><span class="lbl">Move slide earlier</span></button>
+    <button type="button" class="btn" id="btnMoveFwd" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg><span class="lbl">Move slide later</span></button>
+    <button type="button" class="btn btn-danger" id="btnDelete" data-scope="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg><span class="lbl">Delete slide</span></button>
+    <button type="button" class="btn btn-tonal" id="btnAddAsset" data-scope="legal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="lbl">Add asset</span></button>
+    <button type="button" class="btn btn-tonal" id="btnAddQ" data-scope="legal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span class="lbl">Add question</span></button>
+    <button type="button" class="btn btn-text" id="btnDiscard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/></svg><span class="lbl">Discard my edits</span></button>
   </div>
 </div>
 
 <nav class="sections" aria-label="Sections">
-  <a class="section-link" href="#legal" data-view="legal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 21h12v2H1zM5.245 8.07l2.83-2.827 14.14 14.142-2.828 2.828zM12.317 1l5.657 5.656-2.83 2.83-5.654-5.66zM3.825 9.485l5.657 5.657-2.828 2.828-5.657-5.657z"></path></svg><span>Legal review</span></a>
-  <a class="section-link" href="#outline" data-view="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"></path></svg><span>Rough outline</span></a>
+  <a class="section-link" href="#legal" data-view="legal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1 21h12v2H1zM5.245 8.07l2.83-2.827 14.14 14.142-2.828 2.828zM12.317 1l5.657 5.656-2.83 2.83-5.654-5.66zM3.825 9.485l5.657 5.657-2.828 2.828-5.657-5.657z"/></svg><span>Legal review</span></a>
+  <a class="section-link" href="#outline" data-view="outline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg><span>Rough outline</span></a>
 </nav>
-<div class="banner" id="banner" hidden=""></div>
-<div class="hint-bar" id="hintBar" hidden="">
-  <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"></path></svg><span>New here? This deck has two sections: <strong>Legal review</strong> for counsel and the <strong>Rough outline</strong> of the film. Switch with the tabs under the title. <strong>Help</strong> explains everything else.</span></p>
+<div class="banner" id="banner" hidden></div>
+<div class="hint-bar" id="hintBar" hidden>
+  <p><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg><span>New here? This deck has two sections: <strong>Legal review</strong> for counsel and the <strong>Rough outline</strong> of the film. Switch with the tabs under the title. <strong>Help</strong> explains everything else.</span></p>
   <button type="button" class="btn btn-text" id="hintOk">Got it</button>
 </div>
 </header>
 
 <main id="main" class="main" tabindex="-1">
-  <div id="legalView" class="legal-stage" hidden=""><article class="legal-board" id="legalBoard" aria-labelledby="legalTitle"></article></div>
-  <div id="stage" class="stage" role="region" aria-label="Slides" hidden=""></div>
+  <div id="legalView" class="legal-stage" hidden><article class="legal-board" id="legalBoard" aria-labelledby="legalTitle"></article></div>
+  <div id="stage" class="stage" role="region" aria-label="Slides" hidden></div>
 </main>
 
 <footer class="bottombar">
   <div class="navgroup">
-    <button type="button" class="btn nav" id="prev" aria-label="Previous slide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></svg><span class="lbl">Previous</span></button>
+    <button type="button" class="btn nav" id="prev" aria-label="Previous slide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg><span class="lbl">Previous</span></button>
     <nav class="dots-wrap" aria-label="All slides"><ol class="dots" id="dots"></ol></nav>
-    <button type="button" class="btn btn-filled nav" id="next" aria-label="Next slide"><span class="lbl">Next</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button>
+    <button type="button" class="btn btn-filled nav" id="next" aria-label="Next slide"><span class="lbl">Next</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
   </div>
   <div class="playopts" id="playopts" role="group" aria-label="Audio playback options">
     <label class="switch-row"><span class="switch"><input type="checkbox" role="switch" id="optAuto"><span class="track" aria-hidden="true"></span></span>Auto-play slide audio</label>
@@ -548,9 +600,13 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
 </footer>
 
 <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-<div id="toast" class="toast" role="status" aria-live="polite" hidden=""></div>
-<input type="file" id="fileImage" accept="image/*" hidden="">
-<input type="file" id="fileAudio" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.flac" hidden="">
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="fileImage" accept="image/*" hidden>
+<input type="file" id="fileAudio" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.oga,.flac" hidden>
+<input type="file" id="fileVideo" accept="video/*,image/gif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.asf,.flv,.mpg,.mpeg,.ts,.mts,.m2ts,.3gp,.ogv,.mxf,.dv,.vob" hidden>
+<input type="file" id="fileMedia" accept="image/*,video/*,image/gif,.mp4,.m4v,.mov,.webm,.mkv,.avi,.wmv,.asf,.flv,.mpg,.mpeg,.ts,.mts,.m2ts,.3gp,.ogv,.mxf,.dv,.vob" hidden>
+<input type="file" id="fileTrack" accept=".vtt,.srt,text/vtt" hidden>
+<input type="file" id="fileThumb" accept="image/*" hidden>
 
 <dialog id="helpDialog" aria-labelledby="helpTitle">
   <div class="dlg">
@@ -562,7 +618,7 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
     <h3>Listen</h3>
     <p>When a slide has audio, press <strong>Play</strong> under its text. Turn on <strong>Auto-play slide audio</strong> to start each slide’s audio when you arrive, and <strong>Next slide when audio ends</strong> to watch the deck like a film. Open <strong>Transcript</strong> to read what the audio says.</p>
     <h3>Look closer</h3>
-    <p>Select any image to see it full screen. Black boxes mark images that are still to come.</p>
+    <p>Select any image to see it full screen. Videos play on the page: use their own controls for sound, full screen and captions (CC). Moving GIFs have a <strong>Pause</strong> button. Black boxes mark images and videos still to come.</p>
     <h3>Film plan</h3>
     <p>Every page has two tabs. <strong>Story</strong> is the pitch. <strong>Film plan</strong> shows what will be filmed or animated for that page: what we’ll see, the look and technique, camera and motion, sound, status and runtime, with a running total against the 10-minute target. <strong>All pages</strong> shows the whole look book at a glance.</p>
     <h3>Read comfortably</h3>
@@ -572,11 +628,12 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
     <h3>Edit the deck</h3>
     <ol>
       <li>Select <strong>Edit deck</strong>.</li>
-      <li>Add a picture to any black box, add an audio file to any slide, and click any text to change it. Open the <strong>Film plan</strong> tab to fill in what you intend to film or animate. Use <strong>Details</strong> on an image to add a caption and a description for people using screen readers.</li>
-      <li>Your edits save in this browser only. To share them, select <strong>Download deck file</strong> and upload the new <code>index.html</code> to your GitHub repository.</li>
+      <li>Add a picture or a video to any black box, or select <strong>Add video</strong> to add a new one. MP4 plays everywhere; AVI, MKV, WMV, ProRes and other types are converted to MP4 in your browser, on your computer. Add an audio file to any slide, and click any text to change it. Open the <strong>Film plan</strong> tab to fill in what you intend to film or animate. Use <strong>Details</strong> on an image to add a caption and a description for people using screen readers.</li>
+      <li>In the <strong>Legal review</strong>, change an asset’s thumbnail with <strong>Upload a picture</strong> or <strong>Choose from the deck</strong>, or drag a picture onto it.</li>
+      <li>Your edits save in this browser only. To share them, select <strong>Download deck file</strong> and upload the new <code>index.html</code> to your GitHub repository. Decks with big videos can save them as separate files in a <code>videos</code> folder next to it.</li>
     </ol>
     <div class="dlg-actions">
-      <button type="button" class="btn" id="btnPrint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"></path></svg><span class="lbl">Print or save as PDF</span></button>
+      <button type="button" class="btn" id="btnPrint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg><span class="lbl">Print or save as PDF</span></button>
       <button type="button" class="btn btn-filled" id="helpClose">Close</button>
     </div>
   </div>
@@ -586,7 +643,7 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
   <div class="ov">
     <div class="ov-head">
       <div><h2 id="ovTitle">All pages</h2><p class="ov-sub">The whole look book at a glance. Select a page to open it.</p></div>
-      <button type="button" class="btn" id="ovClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg><span class="lbl">Close</span></button>
+      <button type="button" class="btn" id="ovClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span class="lbl">Close</span></button>
     </div>
     <div id="ovMeter"></div>
     <ol class="ov-grid" id="ovGrid"></ol>
@@ -595,11 +652,11 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
 
 <dialog id="lightbox" aria-label="Image viewer">
   <div class="lb">
-    <div class="lb-top"><p class="lb-count" id="lbCount"></p><button type="button" class="btn" id="lbClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg><span class="lbl">Close</span></button></div>
+    <div class="lb-top"><p class="lb-count" id="lbCount"></p><button type="button" class="btn" id="lbClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span class="lbl">Close</span></button></div>
     <div class="lb-stage" id="lbStage">
-      <button type="button" class="btn lb-nav" id="lbPrev" aria-label="Previous image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"></path></svg></button>
+      <button type="button" class="btn lb-nav" id="lbPrev" aria-label="Previous image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
       <img id="lbImg" alt="">
-      <button type="button" class="btn lb-nav" id="lbNext" aria-label="Next image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"></path></svg></button>
+      <button type="button" class="btn lb-nav" id="lbNext" aria-label="Next image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
     </div>
     <p class="lb-cap" id="lbCap"></p>
   </div>
@@ -608,6 +665,7 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
 <dialog id="slotDialog" aria-labelledby="slotTitle">
   <form method="dialog" class="dlg">
     <h2 id="slotTitle">Image details</h2>
+    <p class="hint" id="vidInfo" hidden></p>
     <label for="fCaption">Caption</label>
     <p class="hint" id="hCaption">Shown under the image.</p>
     <input type="text" id="fCaption" aria-describedby="hCaption">
@@ -617,6 +675,18 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
     <label for="fLabel">Placeholder text</label>
     <p class="hint" id="hLabel">Shown in the black box until a picture is added.</p>
     <input type="text" id="fLabel" aria-describedby="hLabel">
+    <div class="vid-opts" id="vidOpts" hidden>
+      <h3>Video</h3>
+      <label class="check-row" for="fLoop"><input type="checkbox" id="fLoop" aria-describedby="hLoop">Play silently on a loop, like a moving picture</label>
+      <p class="hint" id="hLoop">It starts on its own when the slide opens, unless the viewer’s device asks for less motion. Viewers can still pause it.</p>
+      <p class="flabel" id="capLabel">Captions</p>
+      <p class="cap-name" id="capName" aria-live="polite">No captions yet.</p>
+      <div class="cap-row" role="group" aria-labelledby="capLabel">
+        <button type="button" class="btn btn-sm btn-tonal" id="btnCap">Add captions file</button>
+        <button type="button" class="btn btn-sm btn-text" id="btnCapRemove" hidden>Remove captions</button>
+      </div>
+      <p class="hint">A .vtt or .srt file. Captions let people who can’t hear the video follow along.</p>
+    </div>
     <div class="dlg-actions">
       <button value="deleteBox" class="btn btn-danger">Delete this box</button>
       <button value="removeImage" class="btn" id="slotRemoveImg">Remove picture</button>
@@ -626,13 +696,64 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
   </form>
 </dialog>
 
+
+<dialog id="convDialog" aria-labelledby="convTitle">
+  <div class="dlg">
+    <h2 id="convTitle">Convert this video?</h2>
+    <p id="convMsg"></p>
+    <div id="convWork" hidden>
+      <p class="conv-stage" id="convStage"></p>
+      <progress class="conv-bar" id="convBar" max="100" aria-labelledby="convStage"></progress>
+      <p class="hint" id="convHint">This runs on your computer. The video isn’t uploaded anywhere. Keep this tab open.</p>
+    </div>
+    <p class="warn" id="convErr" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn btn-text" id="convCancel">Cancel</button>
+      <button type="button" class="btn" id="convKeep" hidden>Keep as is</button>
+      <button type="button" class="btn btn-filled" id="convGo">Convert to MP4</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="vidSaveDialog" aria-labelledby="vsTitle">
+  <form method="dialog" class="dlg" id="vsForm">
+    <h2 id="vsTitle">How should the videos be saved?</h2>
+    <p id="vsInfo"></p>
+    <fieldset class="opt-set">
+      <legend class="sr-only">Where to save the videos</legend>
+      <label class="opt" for="vsEmbed"><input type="radio" name="vsMode" value="embed" id="vsEmbed"><span><strong>Inside index.html</strong><span class="opt-sub" id="vsEmbedSub"></span></span></label>
+      <label class="opt" for="vsFiles"><input type="radio" name="vsMode" value="files" id="vsFiles"><span><strong>As separate files in a videos folder</strong><span class="opt-sub" id="vsFilesSub"></span></span></label>
+    </fieldset>
+    <p class="warn" id="vsWarn" hidden></p>
+    <div class="dlg-actions">
+      <button value="cancel" class="btn btn-text" formnovalidate>Cancel</button>
+      <button value="save" class="btn btn-filled" id="vsSave">Save deck</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="thumbDialog" aria-labelledby="thumbTitle">
+  <div class="dlg">
+    <h2 id="thumbTitle">Choose a picture from the deck</h2>
+    <p id="thumbFor"></p>
+    <ul class="thumb-grid" id="thumbGrid"></ul>
+    <div class="dlg-actions"><button type="button" class="btn btn-filled" id="thumbClose">Cancel</button></div>
+  </div>
+</dialog>
+
 <dialog id="exportDialog" aria-labelledby="exportTitle">
   <div class="dlg">
     <h2 id="exportTitle">Your deck file is ready</h2>
     <p id="exportInfo"></p>
-    <p id="exportWarn" class="warn" hidden=""></p>
+    <p id="exportWarn" class="warn" hidden></p>
+    <ul class="save-list" id="exportList" hidden></ul>
     <h3>Put it on GitHub</h3>
-    <ol>
+    <ol id="exportStepsFiles" hidden>
+      <li>Make sure <code>index.html</code> and the <code>videos</code> folder sit side by side in your repository folder.</li>
+      <li>Commit and push with GitHub Desktop or git. On github.com, <strong>Add file</strong>, then <strong>Upload files</strong> also works, but it takes files up to 25 MB each, so drag in the <code>videos</code> folder only if every video is smaller than that.</li>
+      <li>Your link shows the new version within a few minutes.</li>
+    </ol>
+    <ol id="exportSteps">
       <li>Open your deck’s repository on github.com.</li>
       <li>Select <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
       <li>Drag in the <code>index.html</code> you just downloaded. It replaces the old one. If your browser renamed it (for example <code>index (1).html</code>), rename it to <code>index.html</code> first.</li>
@@ -721,7 +842,9 @@ function icon(name) {
 /* ---------- Data ---------- */
 function normMedia(m) {
   m = m || {};
-  return { id: m.id || newId('m'), src: m.src || '', ar: (+m.ar > 0 ? +m.ar : 1.3333), alt: m.alt || '', caption: m.caption || '', label: m.label || '' };
+  return { id: m.id || newId('m'), src: m.src || '', ar: (+m.ar > 0 ? +m.ar : 1.3333), alt: m.alt || '', caption: m.caption || '', label: m.label || '',
+    kind: m.kind === 'video' ? 'video' : 'image', poster: String(m.poster || ''), track: String(m.track || ''), trackName: String(m.trackName || ''),
+    file: String(m.file || ''), name: String(m.name || ''), loop: !!m.loop };
 }
 var ASSET_TYPES = ['Comic cover', 'Comic interior art', 'Illustration', 'Logo or trademark', 'Photo', 'Film still', 'TV animation still', 'Video game still', 'Product photo', 'AI-generated image', 'Music', 'Interview or archival audio', 'Name and likeness', 'Other'];
 var ASSET_STATUSES = ['Not reviewed', 'Questions open', 'License needed', 'License requested', 'Cleared', 'Cleared: fair use (counsel)', 'Replace or remove', 'Own work'];
@@ -791,7 +914,7 @@ function normDeck(d) {
 }
 function refIds(d) {
   var set = new Set();
-  d.slides.forEach(function (s) { s.media.forEach(function (m) { if (m.src) set.add(m.src); }); if (s.audio.src) set.add(s.audio.src); });
+  d.slides.forEach(function (s) { s.media.forEach(function (m) { [m.src, m.poster, m.track].forEach(function (x) { if (x) set.add(x); }); }); if (s.audio.src) set.add(s.audio.src); });
   if (d.legal) d.legal.assets.forEach(function (a) { if (a.media) set.add(a.media); });
   return set;
 }
@@ -879,6 +1002,26 @@ var DB = {
 var mkey = function (id) { return deck.id + '/' + id; };
 function resolve(id) { if (!id) return ''; var l = LOCAL.get(id); return l ? l.url : (EMBED_MEDIA[id] || ''); }
 
+var BLOBS = new Map();   // embedded data URI -> blob URL, for players (they seek better and count as same-origin)
+function dataToBlob(d) {
+  var c = d.indexOf(','), meta = d.slice(5, c), type = meta.split(';')[0] || 'application/octet-stream';
+  if (!/;base64/.test(meta)) return new Blob([decodeURIComponent(d.slice(c + 1))], { type: type });
+  var s = atob(d.slice(c + 1)), u = new Uint8Array(s.length);
+  for (var k = 0; k < s.length; k++) u[k] = s.charCodeAt(k);
+  return new Blob([u], { type: type });
+}
+function blobURL(id) {
+  if (!id) return '';
+  var l = LOCAL.get(id); if (l) return l.url;
+  var d = EMBED_MEDIA[id]; if (!d) return '';
+  if (!BLOBS.has(id)) { try { BLOBS.set(id, URL.createObjectURL(dataToBlob(d))); } catch (e) { return d; } }
+  return BLOBS.get(id);
+}
+function mediaBlob(id) { var l = LOCAL.get(id); if (l) return l.blob; var d = EMBED_MEDIA[id]; return d ? dataToBlob(d) : null; }
+function mediaSize(id) { var l = LOCAL.get(id); if (l) return l.blob.size; var d = EMBED_MEDIA[id]; return d ? Math.round(d.length * 0.75) : 0; }
+function mimeOf(id) { var l = LOCAL.get(id); if (l) return l.blob.type || ''; var d = EMBED_MEDIA[id] || ''; return d.slice(0, 5) === 'data:' ? d.slice(5, d.search(/[;,]/)) : ''; }
+function videoURL(m) { return blobURL(m.src) || m.file || ''; }
+function thumbURL(m) { return m.kind === 'video' ? resolve(m.poster) : resolve(m.src); }
 function storeMedia(id, blob, name) {
   LOCAL.set(id, { blob: blob, name: name, url: URL.createObjectURL(blob) });
   if (!DB.ok) return Promise.resolve();
@@ -998,9 +1141,9 @@ function planPanel(s) {
 function openOverview() {
   var grid = $('#ovGrid');
   grid.replaceChildren.apply(grid, deck.slides.map(function (s, i) {
-    var first = s.media.filter(function (m) { return resolve(m.src); })[0];
+    var first = s.media.filter(function (m) { return thumbURL(m); })[0];
     var thumb = h('span', { class: 'ov-thumb' + (first ? '' : ' empty'), 'aria-hidden': 'true' });
-    if (first) thumb.append(h('img', { src: resolve(first.src), alt: '' }));
+    if (first) thumb.append(h('img', { src: thumbURL(first), alt: '' }));
     else thumb.append(h('span', null, (s.media[0] && s.media[0].label) || '[No image yet]'));
     var meta = h('span', { class: 'ov-meta' });
     if (s.plan.status) meta.append(h('span', { class: 'chip chip-sm chip-status' }, icon('flag'), s.plan.status));
@@ -1131,11 +1274,12 @@ function assetEdit(a, k) {
   var set = function (key, after) { return function (v) { a[key] = v; queueSave(); if (after) after(); }; };
   var slideOpts = [{ value: '', label: 'Not placed yet' }].concat(deck.slides.map(function (s, i) { return { value: s.id, label: 'Page ' + pad(i + 1) + ': ' + (s.title || 'Untitled') }; }));
   return h('article', { class: 'asset editing-asset', id: 'as-' + a.id, 'aria-label': ref + ': ' + (a.title || 'Untitled asset') },
-    h('div', { class: 'asset-thumb' + (src ? '' : ' empty') }, src ? h('img', { src: src, alt: '' }) : h('span', { 'aria-hidden': 'true' }, 'No image')),
+    thumbEdit(a),
     h('div', { class: 'asset-body' },
       h('div', { class: 'asset-top' }, h('span', { class: 'asset-ref' }, ref),
         h('button', { type: 'button', class: 'btn btn-sm btn-danger', onclick: function () { removeAsset(k); } }, icon('delete'), 'Remove ' + ref)),
       h('div', { class: 'lg-grid2' },
+        thumbField(a, id, ref),
         fieldEl('text', id + '-t', 'Asset', a.title, set('title'), { wide: true }),
         fieldEl('select', id + '-ty', 'Type', a.type, set('type'), { options: ASSET_TYPES }),
         fieldEl('text', id + '-y', 'Year', a.year, set('year')),
@@ -1413,6 +1557,7 @@ function setView(v, opts) {
   });
   if (view === 'legal') {
     var s = deck.slides[current]; if (s) stopAudio(s.id);
+    stopVideos(stage);
     if (!opts.keepHash) { try { history.replaceState(null, '', '#legal'); } catch (e) {} }
     if (!opts.quiet) announce('Legal review');
   } else {
@@ -1503,26 +1648,72 @@ function layoutFor(items) {
   if (n === 9) return { cols: 3, rows: 3 };
   return { cols: 4, rows: Math.ceil(n / 4) };
 }
+var REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+function slotTools(i, k, m) {
+  return h('div', { class: 'slot-tools' },
+    h('button', { type: 'button', class: 'btn btn-sm btn-filled', 'data-role': 'replace', onclick: function () { pickAny(i, k); } }, icon(m.kind === 'video' ? 'movie' : 'image'), 'Replace'),
+    h('button', { type: 'button', class: 'btn btn-sm btn-tonal', 'data-role': 'details', onclick: function () { openSlotDialog(i, k); } }, icon('more'), 'Details'));
+}
+function gifToggle(img) {
+  var paused = false, cv = null, lbl = h('span', null, 'Pause');
+  var b = h('button', { type: 'button', class: 'btn gif-btn', 'data-role': 'gif' }, icon('pause'), lbl, h('span', { class: 'sr-only' }, ' animation'));
+  function set(p) {
+    if (p) {
+      if (!img.naturalWidth) return;
+      cv = cv || h('canvas', { class: 'gif-still', 'aria-hidden': 'true' });
+      cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      try { cv.getContext('2d').drawImage(img, 0, 0); } catch (e) { return; }
+      img.parentNode.insertBefore(cv, img); img.style.visibility = 'hidden';
+    } else { if (cv) cv.remove(); img.style.visibility = ''; }
+    paused = p; lbl.textContent = p ? 'Play' : 'Pause'; b.replaceChild(icon(p ? 'play' : 'pause'), b.firstChild);
+  }
+  b.addEventListener('click', function () { set(!paused); });
+  if (REDUCE.matches) { if (img.complete) setTimeout(function () { set(true); }, 0); else img.addEventListener('load', function () { set(true); }, { once: true }); }
+  return b;
+}
+function videoEl(m, src, fitAR, frame) {
+  var v = h('video', { controls: true, playsinline: true, preload: 'metadata', 'aria-label': m.alt || m.caption || 'Video', 'data-loop': m.loop ? '1' : null });
+  var pu = resolve(m.poster); if (pu) v.poster = pu;
+  if (m.loop) { v.loop = true; v.muted = true; v.defaultMuted = true; }
+  var tu = blobURL(m.track); if (tu) v.append(h('track', { kind: 'captions', src: tu, srclang: 'en', label: 'Captions', default: true }));
+  v.addEventListener('loadedmetadata', function () { if (v.videoWidth && v.videoHeight) fitAR(v.videoWidth / v.videoHeight); });
+  v.addEventListener('play', function () { if (!v.muted) { audios.forEach(function (a) { a.pause(); }); pauseVideos(v); } });
+  v.addEventListener('error', function () {
+    if (frame.querySelector('.vid-err')) return;
+    var local = !!blobURL(m.src);
+    frame.append(h('p', { class: 'vid-err' }, local ? 'This video can’t play in this browser. Replace it with an MP4 (H.264) file.' : 'The video file ' + m.file + ' wasn’t found. Put the videos folder next to index.html.'));
+  });
+  v.src = src;
+  return v;
+}
+function pauseVideos(except) { [].forEach.call(stage.querySelectorAll('video'), function (x) { if (x !== except && !x.muted && !x.paused) x.pause(); }); }
+function stopVideos(root) { if (root) [].forEach.call(root.querySelectorAll('video'), function (x) { x.pause(); }); }
+function startLoops(sec) {
+  if (!sec || REDUCE.matches || view !== 'outline') return;
+  [].forEach.call(sec.querySelectorAll('video[data-loop]'), function (x) { var p = x.play(); if (p && p.catch) p.catch(function () {}); });
+}
 function buildSlot(s, i, m, k, L) {
   var fig = h('figure', { class: 'slot' + (L.span && k === 0 ? ' span2' : '') + (m.caption ? ' has-cap' : '') });
-  var src = resolve(m.src);
-  var frame = h('div', { class: 'frame' + (src ? '' : ' empty'), style: '--ar:' + (m.ar || 1.3333) });
-  if (src) {
+  var isVid = m.kind === 'video', src = isVid ? videoURL(m) : resolve(m.src);
+  var frame = h('div', { class: 'frame' + (isVid ? ' is-video' : '') + (src ? '' : ' empty'), style: '--ar:' + (m.ar || 1.3333) });
+  var fitAR = function (r) { if (r && isFinite(r) && Math.abs(r - m.ar) > 0.01) { m.ar = +r.toFixed(4); frame.style.setProperty('--ar', m.ar); } };
+  if (src && isVid) {
+    frame.append(videoEl(m, src, fitAR, frame));
+    var pu = resolve(m.poster); if (pu) frame.append(h('img', { class: 'print-poster', src: pu, alt: '' }));
+    if (editing) frame.append(slotTools(i, k, m));
+  } else if (src) {
     var img = h('img', { src: src, alt: m.alt || m.caption || '', decoding: 'async', draggable: 'false' });
-    img.addEventListener('load', function () {
-      var r = img.naturalWidth / img.naturalHeight;
-      if (r && isFinite(r) && Math.abs(r - m.ar) > 0.01) { m.ar = +r.toFixed(4); frame.style.setProperty('--ar', m.ar); }
-    });
+    img.addEventListener('load', function () { fitAR(img.naturalWidth / img.naturalHeight); });
     var zoom = h('button', { type: 'button', class: 'zoom', 'aria-label': 'View larger: ' + (m.caption || m.alt || 'image') }, img);
     zoom.addEventListener('click', function () { openLightbox(i, k); });
     frame.append(zoom);
-    if (editing) frame.append(h('div', { class: 'slot-tools' },
-      h('button', { type: 'button', class: 'btn btn-sm btn-filled', 'data-role': 'replace', onclick: function () { pickImage(i, k); } }, icon('image'), 'Replace'),
-      h('button', { type: 'button', class: 'btn btn-sm btn-tonal', 'data-role': 'details', onclick: function () { openSlotDialog(i, k); } }, icon('more'), 'Details')));
+    if (mimeOf(m.src) === 'image/gif') frame.append(gifToggle(img));
+    if (editing) frame.append(slotTools(i, k, m));
   } else {
-    var ph = h('div', { class: 'ph' }, h('span', { class: 'ph-label' }, h('span', { class: 'sr-only' }, 'Image to come: '), m.label || '[Image]'));
+    var ph = h('div', { class: 'ph' }, h('span', { class: 'ph-label' }, h('span', { class: 'sr-only' }, isVid ? 'Video to come: ' : 'Image to come: '), m.label || (isVid ? '[Video]' : '[Image]')));
     if (editing) ph.append(h('div', { class: 'ph-actions' },
       h('button', { type: 'button', class: 'btn btn-sm btn-filled', 'data-role': 'add', onclick: function () { pickImage(i, k); } }, icon('image'), 'Add image'),
+      h('button', { type: 'button', class: 'btn btn-sm btn-filled', 'data-role': 'addvideo', onclick: function () { pickVideo(i, k); } }, icon('movie'), 'Add video'),
       h('button', { type: 'button', class: 'btn btn-sm btn-tonal', 'data-role': 'details', onclick: function () { openSlotDialog(i, k); } }, icon('more'), 'Details')));
     frame.append(ph);
   }
@@ -1531,7 +1722,7 @@ function buildSlot(s, i, m, k, L) {
     frame.addEventListener('dragleave', function () { frame.classList.remove('drop'); });
     frame.addEventListener('drop', function (e) {
       e.preventDefault(); frame.classList.remove('drop');
-      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) setImage(i, k, f);
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) mediaFile(i, k, f);
     });
   }
   var cell = h('div', { class: 'cell' }, frame);
@@ -1543,7 +1734,7 @@ function buildMedia(s, i) {
   var L = layoutFor(s.media);
   var mcols = Math.min(L.cols, 2), mrow = s.media.length <= 1 ? 'min(56vh,480px)' : 'min(34vh,300px)';
   var panel = h('div', { class: 'media-panel', style: '--cols:' + L.cols + ';--rows:' + L.rows + ';--mcols:' + mcols + ';--mrow:' + mrow });
-  if (!s.media.length) panel.append(h('p', { class: 'media-note' }, 'No image boxes on this slide. Select “Add image box” to add one.'));
+  if (!s.media.length) panel.append(h('p', { class: 'media-note' }, 'No image boxes on this slide. Select “Add image box” or “Add video” to add one.'));
   s.media.forEach(function (m, k) { panel.append(buildSlot(s, i, m, k, L)); });
   return panel;
 }
@@ -1596,7 +1787,7 @@ function renderAll() {
 function rerenderSlide(i) {
   var old = stage.children[i], fresh = buildSlide(deck.slides[i], i);
   if (old) old.replaceWith(fresh); else stage.append(fresh);
-  if (i === current) { fresh.classList.add('active', 'no-anim'); updatePlayer(deck.slides[i].id); }
+  if (i === current) { fresh.classList.add('active', 'no-anim'); updatePlayer(deck.slides[i].id); startLoops(fresh); }
   $('#playopts').hidden = !deck.slides.some(function (s) { return resolve(s.audio.src); });
   return fresh;
 }
@@ -1617,6 +1808,7 @@ function show(i, opts) {
   opts = opts || {};
   var prev = deck.slides[current];
   if (prev && i !== current) stopAudio(prev.id);
+  if (i !== current) stopVideos(stage.children[current]);
   current = i;
   [].forEach.call(stage.children, function (sec, k) {
     var on = k === i; sec.hidden = !on; sec.classList.toggle('active', on);
@@ -1636,6 +1828,7 @@ function show(i, opts) {
   if (a) updatePlayer(s.id);
   if (!opts.quiet) announce('Slide ' + (i + 1) + ' of ' + n + ': ' + (s.title || 'Untitled slide'));
   if (a && $('#optAuto').checked && !opts.noAutoplay) a.play().catch(function () { toast('Press Play to start this slide’s audio.'); });
+  startLoops(stage.children[i]);
 }
 $('#prev').addEventListener('click', function () { go(current - 1); });
 $('#next').addEventListener('click', function () { go(current + 1); });
@@ -1648,7 +1841,7 @@ document.addEventListener('keydown', function (e) {
     var j = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (k + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
     setTab(all[j].getAttribute('data-tab'), all[j]); e.preventDefault(); return;
   }
-  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT|VIDEO|AUDIO)$/.test(t.tagName))) return;
   if (view !== 'outline') return;
   switch (e.key) {
     case 'ArrowRight': case 'PageDown': go(current + 1); break;
@@ -1679,6 +1872,7 @@ function audioFor(s) {
     a = new Audio(); a.preload = 'metadata'; audios.set(s.id, a);
     var sid = s.id;
     ['timeupdate', 'loadedmetadata', 'durationchange', 'play', 'pause', 'ended'].forEach(function (ev) { a.addEventListener(ev, function () { updatePlayer(sid); }); });
+    a.addEventListener('play', function () { pauseVideos(null); });
     a.addEventListener('ended', function () { onEnded(sid); });
   }
   if (a._src !== src) { a._src = src; a.src = src; }
@@ -1748,8 +1942,10 @@ async function setImage(i, k, file) {
   try {
     var p = await prepareImage(file), id = newId('u');
     await storeMedia(id, p.blob, file.name);
-    var m = deck.slides[i].media[k];
+    var s = deck.slides[i], m;
+    if (k < 0 || !s.media[k]) { m = normMedia({ label: '[Image]' }); s.media.push(m); k = s.media.length - 1; } else m = s.media[k];
     m.src = id; if (p.w && p.h) m.ar = +(p.w / p.h).toFixed(4);
+    m.kind = 'image'; m.poster = ''; m.track = ''; m.trackName = ''; m.file = ''; m.loop = false; m.name = file.name;
     rerenderSlide(i); queueSave(); prune();
     focusIn(i, k, ['details', 'replace']);
     toast(m.alt ? 'Picture added.' : 'Picture added. Select Details to give it a caption and a description for screen readers.');
@@ -1775,11 +1971,380 @@ function removeAudio(i) {
   toast('Audio removed.');
 }
 
+/* ---------- Adding videos ---------- */
+var pendingVideo = null, pendingAny = null, videoBusy = false;
+var VIDEO_EXT = /\.(mp4|m4v|mov|qt|webm|mkv|avi|wmv|asf|flv|f4v|mpg|mpeg|m2v|ts|mts|m2ts|3gp|3g2|ogv|mxf|dv|vob)$/i;
+function pickVideo(i, k) { pendingVideo = { i: i, k: k }; var f = $('#fileVideo'); f.value = ''; f.click(); }
+function pickAny(i, k) { pendingAny = { i: i, k: k }; var f = $('#fileMedia'); f.value = ''; f.click(); }
+$('#fileVideo').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0], t = pendingVideo; pendingVideo = null; if (f && t) mediaFile(t.i, t.k, f); });
+$('#fileMedia').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0], t = pendingAny; pendingAny = null; if (f && t) mediaFile(t.i, t.k, f); });
+function isVideoFile(f) { return /^video\//.test(f.type) || VIDEO_EXT.test(f.name); }
+function mediaFile(i, k, f) {
+  if (/^image\//.test(f.type)) return setImage(i, k, f);
+  if (isVideoFile(f)) return setVideo(i, k, f);
+  toast('That file isn’t a picture or a video. Try an MP4 video, or a JPG, PNG or GIF picture.');
+}
+function str4(u, a, n) { var s = ''; for (var k = a; k < a + n && k < u.length; k++) s += String.fromCharCode(u[k]); return s; }
+async function findBox(f, type) {
+  var off = 0, n = 0;
+  while (off + 8 <= f.size && n++ < 200) {
+    var u = new Uint8Array(await f.slice(off, off + 16).arrayBuffer()), dv = new DataView(u.buffer);
+    var size = dv.getUint32(0), ty = str4(u, 4, 4), hdr = 8;
+    if (size === 1 && u.length >= 16) { size = dv.getUint32(8) * 4294967296 + dv.getUint32(12); hdr = 16; }
+    else if (size === 0) size = f.size - off;
+    if (size < hdr) return null;
+    if (ty === type) return size > 67108864 ? null : new Uint8Array(await f.slice(off, off + size).arrayBuffer());
+    off += size;
+  }
+  return null;
+}
+var V4CC = /^(avc1|avc3|hvc1|hev1|av01|vp09|vp08|mp4v|apch|apcn|apcs|apco|ap4h|ap4x|jpeg|mjpa|mjpb|dvc |dvcp|dvpp|dv5n|dv5p|dvh5|dvh6|dvhp|h263|s263|raw |png |rle |svq1|svq3|cvid|AVdn|AVdh|xdvc|mx5p)$/;
+var A4CC = /^(mp4a|\.mp3|ac-3|ec-3|Opus|fLaC|alac|lpcm|sowt|twos|in24|in32|fl32|fl64|ulaw|alaw|ima4|samr|sawb)$/;
+function codecName(c) {
+  if (/^avc/.test(c)) return 'H.264'; if (/^(hvc1|hev1)$/.test(c)) return 'HEVC (H.265)'; if (c === 'av01') return 'AV1'; if (c === 'vp09' || c === 'VP9') return 'VP9';
+  if (/^ap(c|4)/.test(c)) return 'ProRes'; if (/^dv/.test(c)) return 'DV'; if (c === 'mp4v') return 'MPEG-4'; if (/^(jpeg|mjp)/.test(c)) return 'Motion JPEG';
+  return '';
+}
+async function sniffVideo(f) {
+  var r = { container: '', vcodec: '', acodec: '', profile: 0, webSafe: false, label: '' };
+  try {
+    var u = new Uint8Array(await f.slice(0, 65536).arrayBuffer()), ext = ((/\.(\w+)$/.exec(f.name) || [])[1] || '').toUpperCase();
+    var b4 = str4(u, 4, 4);
+    if (b4 === 'ftyp' || /^(moov|mdat|free|wide|skip)$/.test(b4)) {
+      r.container = (b4 === 'ftyp' && str4(u, 8, 4) === 'qt  ') || ext === 'MOV' || ext === 'QT' ? 'mov' : 'mp4';
+      var mv = await findBox(f, 'moov');
+      for (var k = 4; mv && k + 20 < mv.length; k++) {
+        if (mv[k] !== 0x73 || mv[k + 1] !== 0x74 || mv[k + 2] !== 0x73 || mv[k + 3] !== 0x64) continue;   // 'stsd'
+        var fmt = str4(mv, k + 16, 4);
+        if (!r.vcodec && V4CC.test(fmt)) {
+          r.vcodec = fmt;
+          if (/^avc/.test(fmt)) for (var j = k; j + 6 < mv.length && j < k + 4096; j++) if (str4(mv, j, 4) === 'avcC') { r.profile = mv[j + 5]; break; }
+        } else if (!r.acodec && A4CC.test(fmt)) r.acodec = fmt;
+      }
+    } else if (u[0] === 0x1A && u[1] === 0x45 && u[2] === 0xDF && u[3] === 0xA3) {
+      var big = new Uint8Array(await f.slice(0, 1048576).arrayBuffer()), s = str4(big, 0, big.length), wi = s.indexOf('webm');
+      r.container = wi > -1 && wi < 64 ? 'webm' : 'mkv';
+      r.vcodec = ((/V_(VP8|VP9|AV1|MPEG4\/ISO\/AVC|MPEGH\/ISO\/HEVC|[A-Z0-9_]+)/.exec(s) || [])[1] || '').replace('MPEG4/ISO/AVC', 'avc1').replace('MPEGH/ISO/HEVC', 'hvc1');
+      r.acodec = (/A_(OPUS|VORBIS|AAC|AC3|EAC3|DTS|FLAC|MPEG\/L3|PCM)/.exec(s) || [])[1] || '';
+    } else if (str4(u, 0, 4) === 'RIFF' && str4(u, 8, 4) === 'AVI ') r.container = 'avi';
+    else if (str4(u, 0, 4) === 'OggS') r.container = 'ogg';
+    else if (u[0] === 0x30 && u[1] === 0x26 && u[2] === 0xB2 && u[3] === 0x75) r.container = 'wmv';
+    else if (str4(u, 0, 3) === 'FLV') r.container = 'flv';
+    else if (u[0] === 0x47 && u[188] === 0x47) r.container = 'ts';
+    else if (u[0] === 0 && u[1] === 0 && u[2] === 1 && (u[3] === 0xBA || u[3] === 0xB3)) r.container = 'mpeg';
+    r.label = ({ mov: 'MOV', mp4: 'MP4', webm: 'WebM', mkv: 'MKV', avi: 'AVI', ogg: 'Ogg', wmv: 'WMV', flv: 'FLV', ts: 'MPEG-TS', mpeg: 'MPEG' })[r.container] || ext || 'This';
+    r.webSafe = (r.container === 'mp4' || r.container === 'mov') && /^avc[13]$/.test(r.vcodec) && (!r.profile || [66, 77, 88, 100].indexOf(r.profile) > -1) && (!r.acodec || /^(mp4a|\.mp3)$/.test(r.acodec));
+  } catch (e) {}
+  return r;
+}
+// Opens a video in a hidden player: size, length and a still frame for the poster. Null if this browser can't decode it.
+function readVideo(blob) {
+  return new Promise(function (res) {
+    var v = document.createElement('video'), url = URL.createObjectURL(blob), done = false, grabbed = false, t;
+    v.muted = true; v.preload = 'auto'; v.playsInline = true;
+    function fin(r) { if (done) return; done = true; clearTimeout(t); v.removeAttribute('src'); try { v.load(); } catch (e) {} URL.revokeObjectURL(url); res(r); }
+    function grab() {
+      if (grabbed || done) return; grabbed = true;
+      var W = v.videoWidth, H = v.videoHeight, sc = Math.min(1, 1280 / Math.max(W, H)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(W * sc)); c.height = Math.max(1, Math.round(H * sc));
+      try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(function (b) { fin({ w: W, h: H, dur: v.duration, poster: b }); }, 'image/jpeg', 0.82); }
+      catch (e) { fin({ w: W, h: H, dur: v.duration, poster: null }); }
+    }
+    v.addEventListener('error', function () { fin(null); });
+    v.addEventListener('loadeddata', function () {
+      if (!v.videoWidth) { fin(null); return; }
+      var at = isFinite(v.duration) && v.duration > 0 ? Math.min(1, v.duration / 10) : 0;
+      if (at > 0) { v.addEventListener('seeked', grab, { once: true }); setTimeout(grab, 4000); v.currentTime = at; } else grab();
+    });
+    t = setTimeout(function () { fin(null); }, 20000);
+    v.src = url;
+  });
+}
+async function setVideo(i, k, file) {
+  if (videoBusy) { toast('Another video is still being added. Try again in a moment.'); return; }
+  if (/^image\/gif$/.test(file.type)) return setImage(i, k, file);
+  videoBusy = true;
+  var sid = deck.slides[i].id, mid = k >= 0 && deck.slides[i].media[k] ? deck.slides[i].media[k].id : null;
+  try {
+    setStatus('Checking the video…');
+    var info = await sniffVideo(file), blob = file, name = file.name;
+    if (info.webSafe) { if (file.type !== 'video/mp4') blob = new Blob([file], { type: 'video/mp4' }); }
+    else {
+      var plays = await readVideo(file);
+      var choice = await askConvert(file, info, !!plays);
+      if (choice === 'cancel') { setStatus('No video added.'); return; }
+      if (choice === 'convert') {
+        blob = await convertVideo(file);
+        if (!blob) { setStatus('No video added.'); return; }
+        name = name.replace(/\.[^.]+$/, '') + '.mp4';
+      }
+    }
+    var meta = await readVideo(blob);
+    if (!meta) {
+      if (!info.webSafe) { toast('This video couldn’t be read. Convert it to an MP4 (H.264) with a video app, then add the MP4.'); setStatus('No video added.'); return; }
+      meta = { w: 16, h: 9, dur: 0, poster: null };
+    }
+    var vid = newId('u'); await storeMedia(vid, blob, name);
+    var pid = ''; if (meta.poster) { pid = newId('u'); await storeMedia(pid, meta.poster, name.replace(/\.[^.]+$/, '') + '-poster.jpg'); }
+    i = slideIndexById(sid); if (i < 0) return;
+    var s = deck.slides[i], m = null;
+    if (mid) { k = -1; s.media.forEach(function (x, j) { if (x.id === mid) { m = x; k = j; } }); }
+    if (!m) { m = normMedia({ label: '[Video]', kind: 'video' }); s.media.push(m); k = s.media.length - 1; }
+    m.kind = 'video'; m.src = vid; m.poster = pid; m.file = ''; m.name = name;
+    if (meta.w && meta.h) m.ar = +(meta.w / meta.h).toFixed(4);
+    if (i !== current && view === 'outline') show(i, { quiet: true });
+    rerenderSlide(i); queueSave(); prune();
+    focusIn(i, k, ['details', 'replace']);
+    var mb = blob.size / 1048576;
+    toast('Video added' + (mb >= 1 ? ' (' + mb.toFixed(1) + ' MB)' : '') + '.' + (m.alt ? '' : ' Select Details to describe it and add captions.'));
+  } catch (e) {
+    console.error(e); setStatus('That video couldn’t be added.'); toast('Sorry, that video couldn’t be added.');
+  } finally { videoBusy = false; }
+}
+$('#btnAddVideo').addEventListener('click', function () { pickVideo(current, -1); });
+
+/* ---------- Converting videos to MP4 (ffmpeg.wasm, loaded only when needed) ---------- */
+var FF_BASES = ['https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd/', 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd/'];
+var FF_MAX_EDGE = 1280;   // converted videos are at most 1280 pixels on the long side (720p), which keeps the deck small
+function ffWorkerMain() {
+  var ff = null, logs = [];
+  function run(args) { logs = []; ff.exec.apply(null, args); var r = ff.ret; ff.reset(); return r; }
+  function size(p) { try { return ff.FS.stat(p).size; } catch (x) { return 0; } }
+  self.onmessage = async function (e) {
+    var d = e.data;
+    try {
+      if (d.type === 'load') {
+        importScripts(d.base + 'ffmpeg-core.js');
+        ff = await self.createFFmpegCore({ mainScriptUrlOrBlob: d.base + 'ffmpeg-core.js#' + btoa(JSON.stringify({ wasmURL: d.base + 'ffmpeg-core.wasm', workerURL: '' })) });
+        ff.setLogger(function (m) { if (logs.length < 3000) logs.push(m.message); });
+        ff.setProgress(function (p) { self.postMessage({ type: 'progress', p: p.progress }); });
+        self.postMessage({ type: 'ready' });
+        return;
+      }
+      if (d.type !== 'convert') return;
+      try { ff.FS.mkdir('/in'); } catch (x) {}
+      ff.FS.mount(ff.FS.filesystems.WORKERFS, { blobs: [{ name: 'input', data: d.file }] }, '/in');
+      var IN = '/in/input', OUT = '/out.mp4';
+      try {
+        run(['-hide_banner', '-i', IN]);
+        var L = logs.join('\n').split('\n');
+        var vl = L.filter(function (l) { return /Stream #.*: Video: /.test(l) && !/attached pic/.test(l); })[0] || '';
+        var al = L.filter(function (l) { return /Stream #.*: Audio: /.test(l); })[0] || '';
+        if (!vl) throw new Error('No video track found in this file.');
+        var vc = (/Video: (\w+)/.exec(vl) || [])[1] || '', ac = (/Audio: (\w+)/.exec(al) || [])[1] || '';
+        var dim = /, (\d{2,5})x(\d{2,5})/.exec(vl), big = dim && Math.max(+dim[1], +dim[2]) > d.maxEdge;
+        var copy = vc === 'h264' && /\((Constrained Baseline|Baseline|Main|High)\)/.test(vl) && /yuv420p[,(\s]/.test(vl) && !big;
+        var M = d.maxEdge, vf = "scale='if(gt(iw,ih),trunc(min(" + M + ",iw)/2)*2,-2)':'if(gt(iw,ih),-2,trunc(min(" + M + ",ih)/2)*2)',format=yuv420p";
+        var head = ['-hide_banner', '-fflags', '+genpts', '-i', IN, '-map', '0:V:0', '-map', '0:a:0?', '-sn', '-dn'];
+        var tail = ['-movflags', '+faststart', '-f', 'mp4', OUT], aEnc = al ? ['-c:a', 'aac', '-b:a', '160k', '-ac', '2'] : ['-an'];
+        var ret = -1, mode = 'copy';
+        if (copy) {
+          self.postMessage({ type: 'stage', stage: 'copy' });
+          ret = run(head.concat(['-c:v', 'copy'], !al ? ['-an'] : (ac === 'aac' || ac === 'mp3') ? ['-c:a', 'copy'] : aEnc, tail));
+        }
+        if (ret !== 0 || !size(OUT)) {
+          try { ff.FS.unlink(OUT); } catch (x) {}
+          mode = 'encode'; self.postMessage({ type: 'stage', stage: 'encode' });
+          ret = run(head.concat(['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-vf', vf, '-profile:v', 'high'], aEnc, tail));
+        }
+        if (ret !== 0 || !size(OUT)) throw new Error(logs.slice(-3).join(' ') || 'The converter stopped.');
+        var out = ff.FS.readFile(OUT);
+        self.postMessage({ type: 'done', data: out.buffer, mode: mode, vcodec: vc }, [out.buffer]);
+      } finally {
+        try { ff.FS.unlink(OUT); } catch (x) {}
+        try { ff.FS.unmount('/in'); } catch (x) {}
+      }
+    } catch (err) { self.postMessage({ type: 'error', message: String((err && err.message) || err) }); }
+  };
+}
+var FF_URL = '';
+function ffStart(job) {   // a fresh converter for each job, so memory is freed when it ends
+  var bases = window.DECK_FFMPEG_BASES || FF_BASES;
+  if (!FF_URL) FF_URL = URL.createObjectURL(new Blob(['(' + ffWorkerMain.toString() + ')();'], { type: 'text/javascript' }));
+  var attempt = function (k) {
+    if (job.cancelled) return Promise.reject(new Error('cancelled'));
+    if (k >= bases.length) return Promise.reject(new Error('load'));
+    var w = new Worker(FF_URL); job.worker = w;
+    return new Promise(function (res, rej) {
+      var tm = setTimeout(function () { rej(new Error('timeout')); }, 240000);
+      w.onmessage = function (e) { if (e.data.type === 'ready') { clearTimeout(tm); res(w); } else if (e.data.type === 'error') { clearTimeout(tm); rej(new Error(e.data.message)); } };
+      w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); clearTimeout(tm); rej(new Error('worker')); };
+      w.postMessage({ type: 'load', base: bases[k] });
+    }).catch(function (err) { w.terminate(); if (job.cancelled) throw err; return attempt(k + 1); });
+  };
+  return attempt(0);
+}
+function ffConvert(file, cb) {
+  var job = { cancelled: false, worker: null };
+  var promise = ffStart(job).then(function (w) {
+    cb('stage', 'start');
+    return new Promise(function (res, rej) {
+      w.onmessage = function (e) {
+        var d = e.data;
+        if (d.type === 'progress') cb('progress', d.p);
+        else if (d.type === 'stage') cb('stage', d.stage);
+        else if (d.type === 'done') res(new Blob([d.data], { type: 'video/mp4' }));
+        else if (d.type === 'error') rej(new Error(d.message));
+      };
+      w.onerror = function (e) { if (e.preventDefault) e.preventDefault(); rej(new Error('The converter ran out of memory or stopped.')); };
+      w.postMessage({ type: 'convert', file: file, maxEdge: FF_MAX_EDGE });
+    });
+  });
+  promise.then(function () { if (job.worker) job.worker.terminate(); }, function () { if (job.worker) job.worker.terminate(); });
+  return { promise: promise, cancel: function () { job.cancelled = true; if (job.worker) job.worker.terminate(); } };
+}
+var conv = { done: null };
+function convWait() { return new Promise(function (res) { conv.done = function (a) { conv.done = null; res(a); }; }); }
+['convGo', 'convKeep', 'convCancel'].forEach(function (id) {
+  $('#' + id).addEventListener('click', function () { if (conv.done) conv.done(id === 'convGo' ? 'convert' : id === 'convKeep' ? 'keep' : 'cancel'); });
+});
+$('#convDialog').addEventListener('cancel', function (e) { e.preventDefault(); if (conv.done) conv.done('cancel'); });
+function convUI(mode) {
+  $('#convWork').hidden = mode !== 'work'; $('#convErr').hidden = mode !== 'error';
+  $('#convGo').hidden = mode !== 'ask'; $('#convMsg').hidden = mode !== 'ask';
+  if (mode !== 'ask') $('#convKeep').hidden = true;
+  $('#convCancel').textContent = mode === 'error' ? 'Close' : 'Cancel';
+}
+function askConvert(file, info, playsHere) {
+  var what = info.label + (codecName(info.vcodec) ? ' (' + codecName(info.vcodec) + ')' : '');
+  $('#convTitle').textContent = playsHere ? 'Convert this video so it plays everywhere?' : 'Convert this video to MP4?';
+  $('#convMsg').textContent = playsHere
+    ? file.name + ' is a ' + what + ' video. It plays in this browser, but it may not play for everyone, for example on iPhones or some computers. Converting makes a standard MP4 (H.264) that plays everywhere. It runs on your computer and the video isn’t uploaded anywhere.'
+    : 'Browsers can’t play ' + what + ' videos like ' + file.name + '. The deck can convert it to a standard MP4 (H.264) that plays everywhere. It runs on your computer and the video isn’t uploaded anywhere. The first time, your browser downloads the converter (about 32 MB).';
+  convUI('ask'); $('#convKeep').hidden = !playsHere;
+  $('#convGo').textContent = playsHere ? 'Convert to MP4 (recommended)' : 'Convert to MP4';
+  var d = $('#convDialog'); if (!d.open) d.showModal();
+  $('#convGo').focus();
+  return convWait().then(function (a) { if (a !== 'convert') d.close(); return a; });
+}
+async function convertVideo(file) {
+  var d = $('#convDialog'), bar = $('#convBar'), st = $('#convStage'), t0 = 0, last = '', phase = '';
+  $('#convTitle').textContent = 'Converting ' + file.name;
+  convUI('work'); bar.removeAttribute('value');
+  st.textContent = 'Getting the converter ready…'; announce('Getting the video converter ready.');
+  if (!d.open) d.showModal();
+  $('#convCancel').focus();
+  var job = ffConvert(file, function (kind, v) {
+    if (kind === 'stage') { t0 = performance.now(); phase = v; bar.removeAttribute('value'); st.textContent = v === 'copy' ? 'Repackaging the video as MP4…' : 'Converting…'; if (v === 'encode') announce('Converting the video.'); }
+    else if (kind === 'progress' && v > 0 && v <= 1) {
+      var pct = Math.round(v * 100), el = (performance.now() - t0) / 1000, left = v > 0.03 ? el * (1 - v) / v : 0;
+      bar.value = pct;
+      var txt = (phase === 'copy' ? 'Repackaging… ' : 'Converting… ') + pct + '%' + (left > 20 ? ' (about ' + (left < 90 ? Math.round(left / 10) * 10 + ' seconds' : Math.round(left / 60) + ' min') + ' left)' : '');
+      if (txt !== last) { st.textContent = txt; last = txt; }
+    }
+  });
+  var r = await Promise.race([
+    job.promise.then(function (b) { return { blob: b }; }, function (e) { return { err: e }; }),
+    convWait().then(function (a) { return { action: a }; })]);
+  if (r.action) { job.cancel(); d.close(); toast('Conversion cancelled.'); return null; }
+  conv.done = null;
+  if (r.err) {
+    console.error(r.err);
+    var loadFail = /^(load|timeout|worker)$/.test(r.err.message);
+    $('#convErr').textContent = loadFail
+      ? 'The converter couldn’t be downloaded. Check your internet connection and try again, or convert the video to MP4 (H.264) with a video app such as HandBrake, then add the MP4.'
+      : 'This video couldn’t be converted here. Convert it to MP4 (H.264) with a video app such as HandBrake, then add the MP4.';
+    convUI('error'); $('#convCancel').focus();
+    await convWait(); d.close(); return null;
+  }
+  d.close(); announce('Video converted.');
+  return r.blob;
+}
+
+/* ---------- Captions ---------- */
+function srtToVtt(s) { return 'WEBVTT\n\n' + s.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').replace(/(\d\d:\d\d:\d\d),(\d\d\d)/g, '$1.$2').trim() + '\n'; }
+$('#btnCap').addEventListener('click', function () { var f = $('#fileTrack'); f.value = ''; f.click(); });
+$('#fileTrack').addEventListener('change', async function (e) {
+  var f = e.target.files && e.target.files[0], t = slotTarget; if (!f || !t) return;
+  var m = deck.slides[t.i] && deck.slides[t.i].media[t.k]; if (!m) return;
+  var text = await f.text();
+  if (/\.srt$/i.test(f.name) || !/^\uFEFF?WEBVTT/.test(text)) {
+    if (!/\d\d:\d\d:\d\d[,.]\d\d\d\s*-->/.test(text)) { $('#capName').textContent = 'That file isn’t a captions file. Use a .vtt or .srt file.'; return; }
+    if (!/^\uFEFF?WEBVTT/.test(text)) text = srtToVtt(text);
+  }
+  var id = newId('u'); await storeMedia(id, new Blob([text], { type: 'text/vtt' }), f.name.replace(/\.srt$/i, '.vtt'));
+  m.track = id; m.trackName = f.name; slotChanged = true;
+  $('#capName').textContent = 'Captions: ' + f.name; $('#btnCapRemove').hidden = false;
+});
+$('#btnCapRemove').addEventListener('click', function () {
+  var t = slotTarget, m = t && deck.slides[t.i] && deck.slides[t.i].media[t.k]; if (!m) return;
+  m.track = ''; m.trackName = ''; slotChanged = true;
+  $('#capName').textContent = 'Captions removed.'; $('#btnCapRemove').hidden = true; $('#btnCap').focus();
+});
+
+/* ---------- Legal review: thumbnail pictures ---------- */
+var pendingThumb = null, thumbTarget = null;
+function assetIndex(id) { for (var k = 0; k < deck.legal.assets.length; k++) if (deck.legal.assets[k].id === id) return k; return -1; }
+function rerenderAsset(id, role) {
+  var k = assetIndex(id), old = document.getElementById('as-' + id);
+  if (k < 0 || !old) { renderLegal(); return; }
+  var a = deck.legal.assets[k]; old.replaceWith(editing ? assetEdit(a, k) : assetView(a, k));
+  var b = role && document.querySelector('#as-' + id + ' [data-role="' + role + '"]'); if (b) b.focus();
+}
+function pickThumb(id) { pendingThumb = id; var f = $('#fileThumb'); f.value = ''; f.click(); }
+$('#fileThumb').addEventListener('change', function (e) { var f = e.target.files && e.target.files[0], id = pendingThumb; pendingThumb = null; if (f && id) setAssetThumb(id, f); });
+async function setAssetThumb(id, file) {
+  if (!file || !/^image\//.test(file.type)) { toast('That file isn’t a picture. Try a JPG, PNG, GIF or WebP.'); return; }
+  try {
+    var p = await prepareImage(file), mid = newId('u');
+    await storeMedia(mid, p.blob, file.name);
+    var k = assetIndex(id); if (k < 0) return;
+    deck.legal.assets[k].media = mid; queueSave(); prune(); rerenderAsset(id, 'thumb-up');
+    toast('Thumbnail changed.');
+  } catch (e) { console.error(e); toast('Sorry, that picture couldn’t be added.'); }
+}
+function clearThumb(id) {
+  var k = assetIndex(id); if (k < 0) return;
+  deck.legal.assets[k].media = ''; queueSave(); prune(); rerenderAsset(id, 'thumb-up'); toast('Thumbnail removed.');
+}
+function thumbEdit(a) {
+  var src = resolve(a.media), t = h('div', { class: 'asset-thumb' + (src ? '' : ' empty') }, src ? h('img', { src: src, alt: '' }) : h('span', { 'aria-hidden': 'true' }, 'No picture'));
+  t.addEventListener('dragover', function (e) { e.preventDefault(); t.classList.add('drop'); });
+  t.addEventListener('dragleave', function () { t.classList.remove('drop'); });
+  t.addEventListener('drop', function (e) { e.preventDefault(); t.classList.remove('drop'); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) setAssetThumb(a.id, f); });
+  return t;
+}
+function thumbField(a, id, ref) {
+  var has = !!resolve(a.media), sr = function () { return h('span', { class: 'sr-only' }, ' for ' + ref); };
+  return h('div', { class: 'field wide thumb-field', role: 'group', 'aria-labelledby': id + '-pic' },
+    h('span', { class: 'flabel', id: id + '-pic' }, 'Thumbnail picture'),
+    h('div', { class: 'thumb-btns' },
+      h('button', { type: 'button', class: 'btn btn-sm btn-filled', 'data-role': 'thumb-up', onclick: function () { pickThumb(a.id); } }, icon('image'), has ? 'Upload a new picture' : 'Upload a picture', sr()),
+      h('button', { type: 'button', class: 'btn btn-sm btn-tonal', 'data-role': 'thumb-pick', onclick: function () { openThumbPicker(a.id); } }, icon('grid'), 'Choose from the deck', sr()),
+      has ? h('button', { type: 'button', class: 'btn btn-sm btn-text', 'data-role': 'thumb-rm', onclick: function () { clearThumb(a.id); } }, icon('delete'), 'Remove picture', sr()) : null),
+    h('p', { class: 'field-hint' }, 'Or drag a picture onto the thumbnail. It shows in the clearance log and the PDF.'));
+}
+function openThumbPicker(id) {
+  var k = assetIndex(id); if (k < 0) return;
+  var a = deck.legal.assets[k], seen = new Set(), grid = $('#thumbGrid'), items = [];
+  thumbTarget = id;
+  deck.slides.forEach(function (s, i) {
+    s.media.forEach(function (m) {
+      var x = m.kind === 'video' ? m.poster : m.src;
+      if (!x || seen.has(x) || !resolve(x)) return; seen.add(x);
+      items.push({ id: x, label: 'Page ' + pad(i + 1) + (m.kind === 'video' ? ', video frame' : '') + ': ' + (m.caption || m.alt || s.title || 'Untitled') });
+    });
+  });
+  grid.replaceChildren.apply(grid, items.length ? items.map(function (it) {
+    var cur = it.id === a.media;
+    return h('li', null, h('button', { type: 'button', class: 'thumb-opt', 'aria-current': cur ? 'true' : null, onclick: function () { chooseThumb(it.id); } },
+      h('img', { src: resolve(it.id), alt: '' }), h('span', null, it.label), cur ? h('span', { class: 'cur' }, 'Current thumbnail') : null));
+  }) : [h('li', { class: 'plan-empty' }, 'The deck has no pictures yet.')]);
+  $('#thumbFor').textContent = 'For A' + pad(k + 1) + ': ' + (a.title || 'Untitled asset') + '. The picture you select becomes this asset’s thumbnail.';
+  $('#thumbDialog').showModal();
+  var f = grid.querySelector('[aria-current="true"]') || grid.querySelector('button'); if (f) f.focus();
+}
+function chooseThumb(mid) {
+  var id = thumbTarget, k = assetIndex(id); $('#thumbDialog').close(); thumbTarget = null; if (k < 0) return;
+  deck.legal.assets[k].media = mid; queueSave(); prune(); rerenderAsset(id, 'thumb-pick'); toast('Thumbnail changed.');
+}
+$('#thumbClose').addEventListener('click', function () { $('#thumbDialog').close(); });
+
 /* ---------- Image viewer ---------- */
 var lb = { list: [], pos: 0 };
 function openLightbox(i, k) {
   var s = deck.slides[i];
-  lb.list = s.media.filter(function (m) { return resolve(m.src); });
+  lb.list = s.media.filter(function (m) { return m.kind !== 'video' && resolve(m.src); });
   lb.pos = Math.max(0, lb.list.indexOf(s.media[k]));
   renderLB(); $('#lightbox').showModal();
 }
@@ -1801,24 +2366,32 @@ $('#lightbox').addEventListener('keydown', function (e) {
 $('#lightbox').addEventListener('click', function (e) { if (e.target.id === 'lightbox' || e.target.id === 'lbStage') $('#lightbox').close(); });
 
 /* ---------- Image details dialog ---------- */
-var slotTarget = null;
+var slotTarget = null, slotChanged = false;
 function openSlotDialog(i, k) {
-  slotTarget = { i: i, k: k };
-  var m = deck.slides[i].media[k];
+  slotTarget = { i: i, k: k }; slotChanged = false;
+  var m = deck.slides[i].media[k], vid = m.kind === 'video', has = vid ? !!videoURL(m) : !!m.src;
   $('#fCaption').value = m.caption; $('#fAlt').value = m.alt; $('#fLabel').value = m.label;
-  $('#slotRemoveImg').hidden = !m.src;
+  $('#slotRemoveImg').hidden = !has; $('#slotRemoveImg').textContent = vid ? 'Remove video' : 'Remove picture';
+  $('#slotTitle').textContent = vid ? 'Video details' : 'Image details';
+  $('#hCaption').textContent = vid ? 'Shown under the video.' : 'Shown under the image.';
+  $('#hAlt').textContent = vid ? 'Say what the video shows in one sentence.' : 'Say what the picture shows in one sentence.';
+  $('#hLabel').textContent = vid ? 'Shown in the black box until a video is added.' : 'Shown in the black box until a picture is added.';
+  $('#vidOpts').hidden = !(vid && has); $('#fLoop').checked = !!m.loop;
+  $('#capName').textContent = m.track ? 'Captions: ' + (m.trackName || 'added') : 'No captions yet.'; $('#btnCapRemove').hidden = !m.track;
+  var vi = $('#vidInfo'), sz = mediaSize(m.src);
+  vi.hidden = !(vid && has); vi.textContent = vid && has ? [m.name || m.file || 'Video', sz ? (sz / 1048576).toFixed(1) + ' MB' : '', m.file && !blobURL(m.src) ? 'saved as ' + m.file : ''].filter(Boolean).join(' · ') : '';
   var d = $('#slotDialog'); d.returnValue = ''; d.showModal();
 }
 $('#slotDialog').addEventListener('close', function () {
   var d = $('#slotDialog'), t = slotTarget; slotTarget = null; if (!t) return;
   var s = deck.slides[t.i], m = s && s.media[t.k]; if (!m) return;
-  var v = d.returnValue;
-  if (v === 'save') { m.caption = $('#fCaption').value.trim(); m.alt = $('#fAlt').value.trim(); m.label = $('#fLabel').value.trim(); toast('Image details saved.'); }
-  else if (v === 'removeImage') { m.src = ''; toast('Picture removed. The black box is ready for a new one.'); }
+  var v = d.returnValue, changed = slotChanged; slotChanged = false;
+  if (v === 'save') { m.caption = $('#fCaption').value.trim(); m.alt = $('#fAlt').value.trim(); m.label = $('#fLabel').value.trim(); if (m.kind === 'video') m.loop = $('#fLoop').checked; toast(m.kind === 'video' ? 'Video details saved.' : 'Image details saved.'); }
+  else if (v === 'removeImage') { var wasVid = m.kind === 'video'; m.src = ''; m.poster = ''; m.file = ''; m.track = ''; m.trackName = ''; m.name = ''; m.loop = false; toast(wasVid ? 'Video removed. The black box is ready for a new one.' : 'Picture removed. The black box is ready for a new one.'); }
   else if (v === 'deleteBox') { s.media.splice(t.k, 1); toast('Image box deleted.'); }
-  else return;
+  else if (!changed) return;
   rerenderSlide(t.i); queueSave(); if (v !== 'save') prune();
-  setTimeout(function () { focusIn(t.i, t.k, ['details', 'add', 'replace']); }, 0);
+  setTimeout(function () { focusIn(t.i, t.k, ['details', 'add', 'addvideo', 'replace']); }, 0);
 });
 
 /* ---------- Edit mode ---------- */
@@ -1836,7 +2409,7 @@ function setEditing(on) {
   var t = $('#deckTitle');
   if (on) { t.contentEditable = 'true'; t.setAttribute('data-placeholder', 'Deck title'); }
   else { t.removeAttribute('contenteditable'); }
-  audios.forEach(function (a) { a.pause(); });
+  audios.forEach(function (a) { a.pause(); }); stopVideos(stage);
   renderAll();
   if (on) setStatus(DB.ok ? 'Changes save in this browser only. Select Download deck file to share them.' : 'This browser can’t store edits. Download the deck file before you close this page.');
   else saveNow();
@@ -1918,20 +2491,131 @@ function download(blob, name) {
   setTimeout(function () { a.remove(); }, 100);
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
 }
+function slugName(s) { return String(s || 'video').replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'video'; }
+function videoPath(m) { return m.file || 'videos/' + slugName(m.name) + '-' + (m.src || m.id).slice(-6).toLowerCase().replace(/[^a-z0-9]/g, '') + (mimeOf(m.src) === 'video/webm' ? '.webm' : '.mp4'); }
+function deckVideos() { var out = []; deck.slides.forEach(function (s) { s.media.forEach(function (m) { if (m.kind === 'video' && videoURL(m)) out.push(m); }); }); return out; }
+async function fetchVideo(m) {   // a video that lives next to index.html (videos/...): read it from there
+  if (!m.file || !/^https?:$/.test(location.protocol)) return null;
+  try { var r = await fetch(m.file); return r.ok ? await r.blob() : null; } catch (e) { return null; }
+}
+var CRC_T = null;
+function crc32(u, c) {
+  if (!CRC_T) { CRC_T = new Int32Array(256); for (var n = 0; n < 256; n++) { var x = n; for (var k = 0; k < 8; k++) x = x & 1 ? 0xEDB88320 ^ (x >>> 1) : x >>> 1; CRC_T[n] = x; } }
+  c = c ^ -1; for (var i = 0; i < u.length; i++) c = CRC_T[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ -1) >>> 0;
+}
+async function makeZip(files) {   // stored (no compression): videos and pictures are already compressed
+  var parts = [], cen = [], off = 0, cenSize = 0, enc = new TextEncoder(), now = new Date();
+  var tm = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1), dt = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  for (var f of files) {
+    var name = enc.encode(f.name), crc = 0, size = f.blob.size;
+    for (var o = 0; o < size; o += 8388608) crc = crc32(new Uint8Array(await f.blob.slice(o, o + 8388608).arrayBuffer()), crc);
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(10, tm, true); lh.setUint16(12, dt, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true);
+    parts.push(lh.buffer, name, f.blob);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(12, tm, true); ch.setUint16(14, dt, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    cen.push(ch.buffer, name); cenSize += 46 + name.length;
+    off += 30 + name.length + size;
+  }
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cenSize, true); end.setUint32(16, off, true);
+  return new Blob(parts.concat(cen, [end.buffer]), { type: 'application/zip' });
+}
+async function writeFolder(dir, files) {
+  for (var f of files) {
+    var parts = f.name.split('/'), d = dir;
+    for (var k = 0; k < parts.length - 1; k++) d = await d.getDirectoryHandle(parts[k], { create: true });
+    var fh = await d.getFileHandle(parts[parts.length - 1], { create: true }), w = await fh.createWritable();
+    await w.write(f.blob); await w.close();
+  }
+}
+async function fileExists(dir, path) {
+  try { var parts = path.split('/'), d = dir; for (var k = 0; k < parts.length - 1; k++) d = await d.getDirectoryHandle(parts[k]); await d.getFileHandle(parts[parts.length - 1]); return true; }
+  catch (e) { return false; }
+}
+// Asks where the videos go. Resolves to null (cancelled) or { mode: 'embed' | 'files', dir }.
+function askVideoMode(vids) {
+  return new Promise(function (resolve) {
+    var bytes = 0, unknown = 0;
+    vids.forEach(function (m) { var s = mediaSize(m.src); if (s) bytes += s; else unknown++; });
+    var base = TEMPLATE.length - vids.reduce(function (t2, m) { return t2 + ((EMBED_MEDIA[m.src] || '').length); }, 0);
+    var refs = refIds(deck);
+    LOCAL.forEach(function (r, id) { if (refs.has(id) && !vids.some(function (m) { return m.src === id; })) base += r.blob.size * 1.37; });
+    var est = (base + bytes * 1.37) / 1048576, mb = bytes / 1048576, picker = !!window.showDirectoryPicker;
+    $('#vsInfo').textContent = 'This deck has ' + vids.length + (vids.length === 1 ? ' video' : ' videos') + (mb ? ' (' + mb.toFixed(1) + ' MB' + (unknown ? ' plus ' + unknown + ' already in a videos folder' : '') + ')' : unknown ? ', already in a videos folder' : '') + '.';
+    $('#vsEmbedSub').textContent = 'One file to upload. index.html will be about ' + Math.ceil(est) + ' MB.' + (unknown && !/^https?:$/.test(location.protocol) ? ' Videos already in a videos folder stay there.' : '');
+    $('#vsFilesSub').textContent = 'Keeps index.html small. Best for big videos. ' + (picker
+      ? 'You’ll choose your repository folder, and the deck saves index.html and a videos folder into it.'
+      : 'You’ll get a .zip with index.html and a videos folder. Unzip it into your repository folder.');
+    var tooBig = est > 95, warn = $('#vsWarn');
+    $('#vsEmbed').disabled = tooBig;
+    warn.hidden = !tooBig; warn.textContent = tooBig ? 'The videos are too big to fit inside index.html: GitHub doesn’t accept files over 100 MB.' : '';
+    var pref = prefs.get('videoMode', '');
+    var mode = tooBig ? 'files' : (pref === 'embed' || pref === 'files') ? pref : est <= 25 ? 'embed' : 'files';
+    $(mode === 'embed' ? '#vsEmbed' : '#vsFiles').checked = true;
+    var d = $('#vidSaveDialog'), dir = null, picking = false;
+    var onSave = async function (e) {
+      var m2 = $('#vsFiles').checked ? 'files' : 'embed';
+      if (m2 !== 'files' || !picker) return;
+      e.preventDefault(); if (picking) return; picking = true;
+      try { dir = await window.showDirectoryPicker({ id: 'deck-repo', mode: 'readwrite' }); d.close('save'); }
+      catch (err) { if (!err || err.name !== 'AbortError') { console.error(err); toast('That folder couldn’t be opened. Choose another, or use a browser such as Chrome or Edge.'); } }
+      finally { picking = false; }
+    };
+    $('#vsSave').addEventListener('click', onSave);
+    d.addEventListener('close', function done() {
+      d.removeEventListener('close', done); $('#vsSave').removeEventListener('click', onSave);
+      if (d.returnValue !== 'save') { resolve(null); return; }
+      var m3 = $('#vsFiles').checked ? 'files' : 'embed'; prefs.set('videoMode', m3);
+      resolve({ mode: m3, dir: dir });
+    });
+    d.returnValue = ''; d.showModal();
+  });
+}
 $('#btnExport').addEventListener('click', async function () {
   var btn = this; if (btn.getAttribute('aria-busy') === 'true') return;
-  btn.setAttribute('aria-busy', 'true'); setStatus('Preparing your deck file…');
+  btn.setAttribute('aria-busy', 'true');
   try {
-    var savedAt = new Date().toISOString(), out = clone(deck), media = {};
+    var vids = deckVideos(), plan = { mode: 'embed', dir: null };
+    if (vids.length) { plan = await askVideoMode(vids); if (!plan) { setStatus('Download cancelled.'); return; } }
+    setStatus('Preparing your deck file…');
+    var savedAt = new Date().toISOString(), out = clone(deck), media = {}, files = [], notes = [], missing = [];
     out.savedAt = savedAt;
     var add = async function (id) {
+      if (!id) return false;
       if (media[id]) return true;
       var l = LOCAL.get(id); if (l) { media[id] = await blobToDataURL(l.blob); return true; }
       if (EMBED_MEDIA[id]) { media[id] = EMBED_MEDIA[id]; return true; }
       return false;
     };
-    for (var s of out.slides) {
-      for (var m of s.media) if (m.src && !(await add(m.src))) m.src = '';
+    for (var si = 0; si < out.slides.length; si++) {
+      var s = out.slides[si];
+      for (var mi = 0; mi < s.media.length; mi++) {
+        var m = s.media[mi], live = deck.slides[si].media[mi];
+        if (m.kind !== 'video') {
+          if (m.src && !(await add(m.src))) m.src = '';
+          m.poster = ''; m.track = ''; m.trackName = ''; m.file = ''; m.loop = false;
+          continue;
+        }
+        if (m.poster && !(await add(m.poster))) m.poster = '';
+        if (m.track && !(await add(m.track))) { m.track = ''; m.trackName = ''; }
+        var has = !!mediaBlob(m.src);
+        if (!has && !m.file) { m.src = ''; continue; }
+        if (plan.mode === 'embed') {
+          if (has) { await add(m.src); m.file = ''; continue; }
+          var fb = await fetchVideo(m);
+          if (fb) { var nid = newId('u'); media[nid] = await blobToDataURL(fb); m.src = nid; m.file = ''; }
+          else { m.src = ''; notes.push(m.file + ' stays in the videos folder.'); }
+          continue;
+        }
+        var path = videoPath(live); m.file = path; m.src = ''; live.file = path;
+        if (has) { files.push({ name: path, blob: mediaBlob(live.src) }); continue; }
+        if (plan.dir && (await fileExists(plan.dir, path))) continue;
+        var eb = await fetchVideo(live);
+        if (eb) files.push({ name: path, blob: eb }); else missing.push(path);
+      }
       if (s.audio.src && !(await add(s.audio.src))) s.audio = { src: '', name: '' };
     }
     for (var la of out.legal.assets) if (la.media && !(await add(la.media))) la.media = '';
@@ -1939,15 +2623,37 @@ $('#btnExport').addEventListener('click', async function () {
     html = replaceBlock(html, 'deck-' + 'data', safeJSON(out));
     html = replaceBlock(html, 'deck-' + 'media', safeJSON(media));
     html = html.replace(/<title>[\s\S]*?<\/title>/, function () { return '<title>' + escHTML(out.title) + '</title>'; });
-    var blob = new Blob([html], { type: 'text/html' });
-    download(blob, 'index.html');
+    var blob = new Blob([html], { type: 'text/html' }), mb = blob.size / 1048576, vmb = files.reduce(function (t2, f) { return t2 + f.blob.size; }, 0) / 1048576;
+    var info = '', list = [], unused = [];
+    if (plan.mode === 'files' && plan.dir) {
+      setStatus('Saving to your folder…');
+      await writeFolder(plan.dir, files.concat([{ name: 'index.html', blob: blob }]));
+      try {
+        var vd = await plan.dir.getDirectoryHandle('videos'), used = new Set(vids.map(function (x) { return x.file.split('/').pop(); }));
+        for await (var ent of vd.values()) if (ent.kind === 'file' && !used.has(ent.name) && /\.(mp4|webm|mov)$/i.test(ent.name)) unused.push(ent.name);
+      } catch (e) {}
+      info = 'Saved to the folder “' + plan.dir.name + '”: index.html (' + mb.toFixed(1) + ' MB)' + (files.length ? ' and ' + files.length + (files.length === 1 ? ' video' : ' videos') + ' (' + vmb.toFixed(1) + ' MB) in its videos folder.' : '. The videos were already in its videos folder.');
+      if (unused.length) list.push('These files in the videos folder aren’t used by the deck any more, so you can delete them: ' + unused.join(', ') + '.');
+    } else if (plan.mode === 'files') {
+      setStatus('Packing the zip file…');
+      var zip = await makeZip([{ name: 'index.html', blob: blob }].concat(files));
+      download(zip, slugName(out.title.split(' · ')[0]) + '-deck.zip');
+      info = 'Your browser is downloading ' + slugName(out.title.split(' · ')[0]) + '-deck.zip (' + (zip.size / 1048576).toFixed(1) + ' MB). Unzip it into your repository folder so index.html and the videos folder sit side by side.';
+    } else {
+      download(blob, 'index.html');
+      info = 'Your browser is downloading index.html (' + mb.toFixed(1) + ' MB). It holds every slide, picture, video and audio track.';
+    }
+    if (missing.length) list.push('Not included, because this copy of the deck can’t read them: ' + missing.join(', ') + '. Copy them into the videos folder yourself.');
+    notes.forEach(function (n) { list.push(n); });
     deck.savedAt = savedAt; bases.push(savedAt); dirty = true; await saveNow();
-    var mb = blob.size / 1048576;
-    $('#exportInfo').textContent = 'Your browser is downloading index.html (' + mb.toFixed(1) + ' MB). It holds every slide, picture and audio track.';
-    var w = $('#exportWarn'); w.hidden = mb < 25;
-    if (mb >= 25) w.textContent = 'Heads up: this file is over 25 MB, the most GitHub’s website accepts in one upload. Upload it with GitHub Desktop instead, or use shorter or compressed (MP3) audio.';
+    $('#exportInfo').textContent = info;
+    var ul = $('#exportList'); ul.replaceChildren.apply(ul, list.map(function (x) { return h('li', null, x); })); ul.hidden = !list.length;
+    var w = $('#exportWarn'), big = plan.mode === 'embed' && mb >= 25;
+    w.hidden = !big;
+    if (big) w.textContent = 'Heads up: this file is over 25 MB, the most GitHub’s website accepts in one upload. Upload it with GitHub Desktop or git instead' + (vids.length ? ', or save the videos as separate files next time.' : ', or use shorter or compressed (MP3) audio.');
+    $('#exportSteps').hidden = plan.mode === 'files'; $('#exportStepsFiles').hidden = plan.mode !== 'files';
     $('#exportDialog').showModal();
-    setStatus('Deck file downloaded. All changes saved in this browser.');
+    setStatus('Deck file saved. All changes saved in this browser.');
   } catch (e) {
     console.error(e); setStatus('Sorry, the deck file couldn’t be created.'); toast('Sorry, the deck file couldn’t be created.');
   } finally { btn.removeAttribute('aria-busy'); }
@@ -2031,4 +2737,6 @@ window.addEventListener('beforeunload', function () { if (dirty) saveNow(); });
   if (!prefs.get('hintSeen', false)) $('#hintBar').hidden = false;
 })();
 })();
-</script></body></html>
+</script>
+</body>
+</html>
