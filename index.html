@@ -487,7 +487,7 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
 
 /* ---------- Videos, GIFs and legal thumbnails ---------- */
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000}
-.print-poster{display:none}
+.frame img.print-poster{display:none}   /* printouts only: the screen shows the video itself */
 .frame .vid-err{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 12px;background:rgba(17,18,20,.92);color:#fff;font-size:.82rem;line-height:1.35;text-align:center;z-index:2}
 .frame.is-video .slot-tools{top:8px}
 .ph-kind{display:block;margin:0 auto 6px;width:28px;height:28px;color:#fff;opacity:.9}
@@ -552,6 +552,15 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
 @container (max-width:140px){.vid-play .vp-ic{width:32px;height:32px}}
 @media (forced-colors:active){.vid-play{border-color:ButtonText}.vid-play .vp-ic{background:ButtonText;color:ButtonFace}}
 @media print{.vid-play{display:none!important}}
+
+/* ---------- Videos in the viewer ---------- */
+.lb-stage{position:relative}
+.lb-stage video{width:100%;height:100%;object-fit:contain;min-height:0;grid-column:2;background:#000}
+#lbVid[hidden],#lbImg[hidden]{display:none}
+.lb-play{z-index:3}
+#lightbox .vid-play:focus-visible{outline-color:var(--primary)}
+.frame.is-video .gif-btn{z-index:3}
+@container (max-width:300px){.frame.is-video .gif-btn{left:6px;bottom:6px;width:34px;min-height:34px;padding:0;justify-content:center}.frame.is-video .gif-btn>span:not(.sr-only){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -634,9 +643,9 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
     <h3>Move between slides</h3>
     <p>Use <strong>Previous</strong> and <strong>Next</strong>, the numbered buttons at the bottom, or the left and right arrow keys. On a phone or tablet, swipe left or right.</p>
     <h3>Watch and listen</h3>
-    <p>Press the <strong>Play video</strong> button on any video, or <strong>Play</strong> under a slide’s text for its audio. The <strong>K</strong> key (or the space bar) plays or pauses the slide’s audio, or its video if it has no audio. Turn on <strong>Auto-play audio and video</strong> to start each slide when you arrive, and <strong>Next slide when it ends</strong> to watch the deck like a film. Open <strong>Transcript</strong> to read what the audio says.</p>
+    <p>Press <strong>Play video</strong> on any video, or select the video itself, to watch it large with sound in the same viewer as the pictures. Use the arrows there to move between a slide’s pictures and videos. Moving previews on a slide have a <strong>Pause</strong> button. Press <strong>Play</strong> under a slide’s text for its audio. The <strong>K</strong> key (or the space bar) plays or pauses the slide’s audio, or its video if it has no audio. Turn on <strong>Auto-play audio and video</strong> to start each slide when you arrive, and <strong>Next slide when it ends</strong> to watch the deck like a film. Open <strong>Transcript</strong> to read what the audio says.</p>
     <h3>Look closer</h3>
-    <p>Select any image to see it full screen. Once a video starts, its own controls give you sound, full screen and captions (CC). Moving GIFs have a <strong>Pause</strong> button. Black boxes mark images and videos still to come.</p>
+    <p>Select any image to see it full screen. In the viewer, a video’s own controls give you volume, full screen and captions (CC). Moving GIFs have a <strong>Pause</strong> button. Black boxes mark images and videos still to come.</p>
     <h3>Film plan</h3>
     <p>Every page has two tabs. <strong>Story</strong> is the pitch. <strong>Film plan</strong> shows what will be filmed or animated for that page: what we’ll see, the look and technique, camera and motion, sound, status and runtime, with a running total against the 10-minute target. <strong>All pages</strong> shows the whole look book at a glance.</p>
     <h3>Read comfortably</h3>
@@ -668,13 +677,15 @@ select:focus{outline:none;border-color:var(--primary);box-shadow:inset 0 0 0 1px
   </div>
 </dialog>
 
-<dialog id="lightbox" aria-label="Image viewer">
+<dialog id="lightbox" aria-label="Picture and video viewer">
   <div class="lb">
     <div class="lb-top"><p class="lb-count" id="lbCount"></p><button type="button" class="btn" id="lbClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg><span class="lbl">Close</span></button></div>
     <div class="lb-stage" id="lbStage">
-      <button type="button" class="btn lb-nav" id="lbPrev" aria-label="Previous image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+      <button type="button" class="btn lb-nav" id="lbPrev" aria-label="Previous"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
       <img id="lbImg" alt="">
-      <button type="button" class="btn lb-nav" id="lbNext" aria-label="Next image"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+      <video id="lbVid" controls playsinline preload="metadata" hidden></video>
+      <button type="button" class="vid-play lb-play" id="lbPlay" hidden><span class="vp-ic" aria-hidden="true"></span><span class="vp-txt" aria-hidden="true"><span class="vp-l">Play video</span><span class="vp-d"></span></span></button>
+      <button type="button" class="btn lb-nav" id="lbNext" aria-label="Next"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
     </div>
     <p class="lb-cap" id="lbCap"></p>
   </div>
@@ -1704,32 +1715,51 @@ function playVideo(v, opts) {
   var p = v.play();
   if (p && p.catch) p.catch(function () { if (!opts.quiet) toast('This video couldn’t start. Press Play again, or use the video’s own controls.'); else toast('Press Play to start this slide’s video.'); });
 }
-function videoEl(m, src, fitAR, frame) {
+function videoEl(m, src, fitAR, frame, i, k) {
   var name = m.alt || m.caption || 'Video';
   var v = h('video', { playsinline: true, preload: 'metadata', 'aria-label': name, 'data-loop': m.loop ? '1' : null });
   var pu = resolve(m.poster); if (pu) v.poster = pu;
-  if (m.loop) { v.loop = true; v.muted = true; v.defaultMuted = true; v.controls = true; }
+  if (m.loop) { v.loop = true; v.muted = true; v.defaultMuted = true; }
   var tu = blobURL(m.track); if (tu) v.append(h('track', { kind: 'captions', src: tu, srclang: 'en', label: 'Captions', default: true }));
   var lbl = h('span', { class: 'vp-l' }, 'Play video'), dur = h('span', { class: 'vp-d' });
-  var btn = h('button', { type: 'button', class: 'vid-play', 'data-role': 'vplay' }, h('span', { class: 'vp-ic', 'aria-hidden': 'true' }, icon('play')), h('span', { class: 'vp-txt', 'aria-hidden': 'true' }, lbl, dur));
+  var btn = h('button', { type: 'button', class: 'vid-play', 'data-role': 'vplay', 'aria-haspopup': 'dialog' },
+    h('span', { class: 'vp-ic', 'aria-hidden': 'true' }, icon('play')), h('span', { class: 'vp-txt', 'aria-hidden': 'true' }, lbl, dur));
+  var pv = null, pvl = null;
+  if (m.loop) {   // a moving preview needs a way to stop it
+    pvl = h('span', null, 'Pause');
+    pv = h('button', { type: 'button', class: 'btn gif-btn', 'data-role': 'preview' }, icon('pause'), pvl, h('span', { class: 'sr-only' }, ' preview'));
+    pv.addEventListener('click', function () {
+      if (v.paused) { v._userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else { v._userPaused = true; v.pause(); }
+    });
+  }
   var state = '';
+  function open() {
+    var at = !m.loop && !v.ended && v.currentTime > 0.05 ? v.currentTime : 0;
+    if (!v.muted && !v.paused) v.pause();
+    openLightbox(i, k, { play: true, at: at });
+  }
   function sync() {
-    var playing = !v.paused && !v.ended, ns = v.error ? 'error' : playing ? 'playing' : v.ended ? 'ended' : v.currentTime > 0.05 ? 'paused' : 'start';
-    var d = fmt(v.duration), word = ns === 'ended' ? 'Replay' : ns === 'paused' ? 'Resume' : 'Play video';
+    var inline = !v.paused && !v.ended && !v.muted;   // playing on the slide with sound (auto-play or the K key)
+    var ns = v.error ? 'error' : inline ? 'inline' : m.loop ? 'loop' : v.ended ? 'ended' : v.currentTime > 0.05 ? 'paused' : 'start';
+    var word = ns === 'ended' ? 'Replay' : ns === 'paused' ? 'Resume' : 'Play video';
     var hadFocus = document.activeElement === btn;
-    btn.hidden = ns === 'playing' || ns === 'error';
+    btn.hidden = ns === 'inline' || ns === 'error';
+    if (!inline && v.controls) v.controls = false;
     if (hadFocus && btn.hidden) v.focus({ preventScroll: true });
-    if (ns !== state || dur.textContent !== (isFinite(v.duration) ? d : '')) {
-      state = ns; lbl.textContent = word; dur.textContent = isFinite(v.duration) ? d : '';
+    if (pv) { var pp = v.paused; pvl.textContent = pp ? 'Play' : 'Pause'; pv.replaceChild(icon(pp ? 'play' : 'pause'), pv.firstChild); pv.hidden = !!v.error; }
+    var d = isFinite(v.duration) ? fmt(v.duration) : '';
+    if (ns !== state || dur.textContent !== d) {
+      state = ns; lbl.textContent = word; dur.textContent = d;
       btn.replaceChild(h('span', { class: 'vp-ic', 'aria-hidden': 'true' }, icon(ns === 'ended' ? 'replay' : 'play')), btn.firstChild);
       btn.setAttribute('aria-label', word + ': ' + name + (fmtLong(v.duration) ? ', ' + fmtLong(v.duration) : ''));
     }
   }
-  btn.addEventListener('click', function () { playVideo(v); });
-  v.addEventListener('click', function () { if (!v.controls) playVideo(v); });
-  ['play', 'playing', 'pause', 'ended', 'loadedmetadata', 'durationchange', 'emptied'].forEach(function (ev) { v.addEventListener(ev, sync); });
+  btn.addEventListener('click', open);
+  v.addEventListener('click', function () { if (!v.controls) open(); });
+  ['play', 'playing', 'pause', 'ended', 'loadedmetadata', 'durationchange', 'emptied', 'volumechange'].forEach(function (ev) { v.addEventListener(ev, sync); });
   v.addEventListener('loadedmetadata', function () { if (v.videoWidth && v.videoHeight) fitAR(v.videoWidth / v.videoHeight); });
-  v.addEventListener('play', function () { v.controls = true; if (!v.muted) { audios.forEach(function (a) { a.pause(); }); pauseVideos(v); } });
+  v.addEventListener('play', function () { if (!v.muted) { v.controls = true; audios.forEach(function (a) { a.pause(); }); pauseVideos(v); } });
   v.addEventListener('ended', function () { onVideoEnded(v); });
   v.addEventListener('error', function () {
     sync();
@@ -1739,7 +1769,7 @@ function videoEl(m, src, fitAR, frame) {
   });
   v.src = src;
   sync();
-  var box = document.createDocumentFragment(); box.append(v, btn);
+  var box = document.createDocumentFragment(); box.append(v, btn); if (pv) box.append(pv);
   return box;
 }
 function mainVideo(sec) { return sec ? sec.querySelector('video:not([data-loop])') : null; }
@@ -1752,14 +1782,16 @@ function onVideoEnded(v) {
 function toggleSlideMedia() {
   var s = deck.slides[current], sec = stage.children[current]; if (!s || !sec) return;
   if (audioFor(s)) { togglePlay(s); return; }
-  var v = mainVideo(sec) || sec.querySelector('video'); if (!v) return;
-  if (v.paused || v.ended) playVideo(v); else v.pause();
+  var v = mainVideo(sec);
+  if (v) { if (v.paused || v.ended) playVideo(v); else v.pause(); return; }
+  var kk = -1; s.media.forEach(function (m, j) { if (kk < 0 && m.kind === 'video' && videoURL(m)) kk = j; });
+  if (kk > -1) openLightbox(current, kk, { play: true });
 }
 function pauseVideos(except) { [].forEach.call(stage.querySelectorAll('video'), function (x) { if (x !== except && !x.muted && !x.paused) x.pause(); }); }
 function stopVideos(root) { if (root) [].forEach.call(root.querySelectorAll('video'), function (x) { x.pause(); }); }
 function startLoops(sec) {
   if (!sec || REDUCE.matches || view !== 'outline') return;
-  [].forEach.call(sec.querySelectorAll('video[data-loop]'), function (x) { var p = x.play(); if (p && p.catch) p.catch(function () {}); });
+  [].forEach.call(sec.querySelectorAll('video[data-loop]'), function (x) { if (x._userPaused) return; var p = x.play(); if (p && p.catch) p.catch(function () {}); });
 }
 function buildSlot(s, i, m, k, L) {
   var fig = h('figure', { class: 'slot' + (L.span && k === 0 ? ' span2' : '') + (m.caption ? ' has-cap' : '') });
@@ -1767,7 +1799,7 @@ function buildSlot(s, i, m, k, L) {
   var frame = h('div', { class: 'frame' + (isVid ? ' is-video' : '') + (src ? '' : ' empty'), style: '--ar:' + (m.ar || 1.3333) });
   var fitAR = function (r) { if (r && isFinite(r) && Math.abs(r - m.ar) > 0.01) { m.ar = +r.toFixed(4); frame.style.setProperty('--ar', m.ar); } };
   if (src && isVid) {
-    frame.append(videoEl(m, src, fitAR, frame));
+    frame.append(videoEl(m, src, fitAR, frame, i, k));
     var pu = resolve(m.poster); if (pu) frame.append(h('img', { class: 'print-poster', src: pu, alt: '' }));
     if (editing) frame.append(slotTools(i, k, m));
   } else if (src) {
@@ -2414,25 +2446,67 @@ $('#thumbClose').addEventListener('click', function () { $('#thumbDialog').close
 
 /* ---------- Image viewer ---------- */
 var lb = { list: [], pos: 0 };
-function openLightbox(i, k) {
+function openLightbox(i, k, o) {
   var s = deck.slides[i];
-  lb.list = s.media.filter(function (m) { return m.kind !== 'video' && resolve(m.src); });
+  lb.list = s.media.filter(function (m) { return m.kind === 'video' ? !!videoURL(m) : !!resolve(m.src); });
   lb.pos = Math.max(0, lb.list.indexOf(s.media[k]));
-  renderLB(); $('#lightbox').showModal();
+  stopVideos(stage);
+  renderLB(o); $('#lightbox').showModal();
+  var cur = lb.list[lb.pos];
+  if (cur && cur.kind === 'video') $('#lbVid').focus();
 }
-function renderLB() {
+function lbStopVideo() {
+  var v = $('#lbVid');
+  try { v.pause(); } catch (e) {}
+  if (v.getAttribute('src')) { v.removeAttribute('src'); try { v.load(); } catch (e) {} }
+}
+function lbSync() {
+  var v = $('#lbVid'), b = $('#lbPlay'), m = lb.list[lb.pos];
+  if (!m || m.kind !== 'video' || v.hidden) { b.hidden = true; return; }
+  var name = m.alt || m.caption || 'Video', word = v.ended ? 'Replay' : v.currentTime > 0.05 ? 'Resume' : 'Play video';
+  b.hidden = (!v.paused && !v.ended) || !!v.error;
+  b.querySelector('.vp-l').textContent = word;
+  b.querySelector('.vp-d').textContent = isFinite(v.duration) ? fmt(v.duration) : '';
+  b.firstChild.replaceChildren(icon(v.ended ? 'replay' : 'play'));
+  b.setAttribute('aria-label', word + ': ' + name + (fmtLong(v.duration) ? ', ' + fmtLong(v.duration) : ''));
+}
+function renderLB(o) {
   var m = lb.list[lb.pos]; if (!m) return;
-  var img = $('#lbImg'); img.src = resolve(m.src); img.alt = m.alt || m.caption || '';
+  var img = $('#lbImg'), vid = $('#lbVid'), isV = m.kind === 'video';
+  lbStopVideo();
+  img.hidden = isV; vid.hidden = !isV;
+  if (isV) {
+    img.removeAttribute('src'); img.alt = '';
+    vid.replaceChildren();
+    var tu = blobURL(m.track); if (tu) vid.append(h('track', { kind: 'captions', src: tu, srclang: 'en', label: 'Captions', default: true }));
+    var pu = resolve(m.poster); if (pu) vid.poster = pu; else vid.removeAttribute('poster');
+    vid.setAttribute('aria-label', m.alt || m.caption || 'Video');
+    vid.src = videoURL(m);
+    var at = o && o.at > 0 ? o.at : 0;
+    if (at) vid.addEventListener('loadedmetadata', function () { try { vid.currentTime = at; } catch (e) {} }, { once: true });
+    if (o && o.play) { var p = vid.play(); if (p && p.catch) p.catch(function () { lbSync(); }); }
+  } else { img.src = resolve(m.src); img.alt = m.alt || m.caption || ''; }
   $('#lbCap').textContent = m.caption || '';
   var multi = lb.list.length > 1;
-  $('#lbCount').textContent = multi ? 'Image ' + (lb.pos + 1) + ' of ' + lb.list.length : '';
+  $('#lbCount').textContent = multi ? (isV ? 'Video ' : 'Image ') + (lb.pos + 1) + ' of ' + lb.list.length : '';
   $('#lbPrev').hidden = !multi; $('#lbNext').hidden = !multi;
+  $('#lightbox').setAttribute('aria-label', isV ? 'Video player' : 'Image viewer');
+  lbSync();
 }
+['play', 'playing', 'pause', 'ended', 'loadedmetadata', 'durationchange', 'emptied', 'error'].forEach(function (ev) { $('#lbVid').addEventListener(ev, lbSync); });
+$('#lbVid').addEventListener('play', function () { audios.forEach(function (a) { a.pause(); }); pauseVideos(null); });
+$('#lbPlay').addEventListener('click', function () {
+  var v = $('#lbVid'); if (v.ended) { try { v.currentTime = 0; } catch (e) {} }
+  var p = v.play(); if (p && p.catch) p.catch(function () { toast('This video couldn’t start here. Try the video’s own Play control.'); });
+  v.focus();
+});
+$('#lightbox').addEventListener('close', function () { lbStopVideo(); $('#lbPlay').hidden = true; startLoops(stage.children[current]); });
 function lbMove(d) { if (lb.list.length < 2) return; lb.pos = (lb.pos + d + lb.list.length) % lb.list.length; renderLB(); }
 $('#lbPrev').addEventListener('click', function () { lbMove(-1); });
 $('#lbNext').addEventListener('click', function () { lbMove(1); });
 $('#lbClose').addEventListener('click', function () { $('#lightbox').close(); });
 $('#lightbox').addEventListener('keydown', function (e) {
+  if (e.target && e.target.tagName === 'VIDEO') return;   // arrow keys seek in the video
   if (e.key === 'ArrowLeft') { lbMove(-1); e.preventDefault(); } else if (e.key === 'ArrowRight') { lbMove(1); e.preventDefault(); }
 });
 $('#lightbox').addEventListener('click', function (e) { if (e.target.id === 'lightbox' || e.target.id === 'lbStage') $('#lightbox').close(); });
